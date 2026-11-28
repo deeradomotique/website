@@ -10,11 +10,11 @@
   <meta name="keywords" content="domotique Shabbat, maison connectée Shabbat, mode Shabbat Paris, mode Shabbat Vincennes, home automation Shabbat, interrupteur Shabbat, domotique famille juive" />
   <meta name="author" content="DEERA" />
   <meta name="robots" content="index, follow" />
-  <link rel="canonical" href="https://deera.oristackforge.com/shabbat/" />
+  <link rel="canonical" href="https://shabbat.oristackforge.com/" />
 
   <!-- Open Graph / WhatsApp preview -->
   <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://deera.oristackforge.com/shabbat/" />
+  <meta property="og:url" content="https://shabbat.oristackforge.com/" />
   <meta property="og:title" content="Mode Shabbat – Votre maison vit Shabbat avec vous 🕯️" />
   <meta property="og:description" content="Un seul bouton le vendredi : votre maison gère les lumières, les volets et la plata jusqu'à la fin de Shabbat. Installation discrète, zéro travaux." />
   <meta property="og:image" content="https://deera.oristackforge.com/og-image.png" />
@@ -32,10 +32,38 @@
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 
-  <!-- Google Fonts -->
+  <!-- Google Fonts (non-bloquant) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet" /></noscript>
+
+  <!-- Google Analytics 4 (hérite du consentement géré sur le site principal) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('consent', 'default', { analytics_storage: 'denied', ad_storage: 'denied' });
+    if (localStorage.getItem('cookie_consent') === 'accepted') {
+      gtag('consent', 'update', { analytics_storage: 'granted' });
+    }
+    gtag('js', new Date());
+    gtag('config', 'G-XXXXXXXXXX');
+  </script>
+
+  <!-- FAQPage JSON-LD -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      { "@type": "Question", "name": "Que se passe-t-il si internet tombe en panne pendant Shabbat ?", "acceptedAnswer": { "@type": "Answer", "text": "Toute la logique fonctionne en local, sur un mini-serveur installé chez vous. La connexion internet n'est pas nécessaire pour que le Mode Shabbat tourne." } },
+      { "@type": "Question", "name": "Que se passe-t-il en cas de coupure de courant ?", "acceptedAnswer": { "@type": "Answer", "text": "Quand le courant revient, le système regarde l'heure qu'il est et remet la maison dans l'état prévu pour ce moment de Shabbat. Il ne rejoue jamais des actions passées." } },
+      { "@type": "Question", "name": "Est-ce compatible avec mon installation électrique actuelle ?", "acceptedAnswer": { "@type": "Answer", "text": "Dans la grande majorité des cas, oui. La seule condition est que l'installation électrique soit aux normes (NF C 15-100). Nous vérifions cela lors de la visite initiale, gratuitement." } },
+      { "@type": "Question", "name": "Est-ce que cela fonctionne pour Roch Hachana, Yom Kippour, les autres fêtes ?", "acceptedAnswer": { "@type": "Answer", "text": "Oui. Pour les fêtes de 2 ou 3 jours, vous activez le mode la veille et vous ne le désactivez pas entre les jours. La maison continue de fonctionner en mode fête tant que vous ne l'éteignez pas manuellement." } }
+    ]
+  }
+  </script>
 
   <style>
     /* ── Reset & base ── */
@@ -316,15 +344,42 @@
       .principe-card { padding: 1.5rem; }
       .discretion-inner { flex-direction: column; }
     }
+
+    /* ── Sticky WhatsApp (mobile) ── */
+    .sticky-wa {
+      display: none;
+      position: fixed; bottom: 1.25rem; right: 1.25rem; z-index: 200;
+      background: var(--wa); color: white;
+      width: 3.5rem; height: 3.5rem; border-radius: 50%;
+      align-items: center; justify-content: center;
+      box-shadow: 0 4px 20px rgba(37,211,102,0.5);
+      text-decoration: none;
+      transition: transform 0.15s;
+    }
+    .sticky-wa:hover { transform: scale(1.1); }
+    @media (max-width: 768px) { .sticky-wa { display: flex; } }
+
+    /* ── Reduced motion ── */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition: none !important; animation: none !important; }
+      html { scroll-behavior: auto; }
+    }
   </style>
 </head>
 <body>
 
+<!-- Sticky WhatsApp mobile -->
+<a href="https://wa.me/33769537773?text=Bonjour%2C%20je%20suis%20int%C3%A9ress%C3%A9%20par%20le%20mode%20Shabbat%20pour%20ma%20maison" target="_blank" rel="noopener noreferrer" class="sticky-wa" aria-label="Nous contacter sur WhatsApp">
+  <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M11.999 2C6.477 2 2 6.477 2 12c0 1.989.574 3.842 1.565 5.408L2 22l4.713-1.535A9.956 9.956 0 0012 22c5.523 0 10-4.477 10-10S17.523 2 11.999 2z"/></svg>
+</a>
+
 <!-- ── Nav ── -->
 <nav class="nav">
-  <a href="/" class="nav-brand"><img src="/logo-deera.jpg" alt="DEERA" /></a>
+  <a href="/" class="nav-brand"><img src="/logo-deera.jpg" alt="DEERA" width="110" height="44" /></a>
   <a href="/" class="nav-back">← Site principal</a>
 </nav>
+
+<main>
 
 <!-- ── Hero ── -->
 <section class="hero">
@@ -634,17 +689,17 @@
 
           <div class="form-field">
             <label for="nom">Votre nom *</label>
-            <input type="text" id="nom" placeholder="Prénom et nom" required />
+            <input type="text" id="nom" autocomplete="name" placeholder="Prénom et nom" required />
           </div>
 
           <div class="form-field">
             <label for="telephone">Téléphone *</label>
-            <input type="tel" id="telephone" placeholder="06 xx xx xx xx" required />
+            <input type="tel" id="telephone" autocomplete="tel" placeholder="06 xx xx xx xx" required />
           </div>
 
           <div class="form-field">
             <label for="ville">Ville *</label>
-            <input type="text" id="ville" placeholder="Vincennes, Paris, Maisons-Alfort…" required />
+            <input type="text" id="ville" autocomplete="address-level2" placeholder="Vincennes, Paris, Maisons-Alfort…" required />
           </div>
 
           <div class="form-field">
@@ -664,12 +719,14 @@
   </div>
 </section>
 
+</main>
+
 <!-- ── Footer ── -->
 <footer>
   <div class="footer-brand"><img src="/logo-deera.jpg" alt="DEERA" style="height:2.5rem;width:auto;mix-blend-mode:multiply;filter:brightness(0) invert(1);" /></div>
   <div class="footer-addr">
     DEERA SAS · 5 avenue de Paris, 94300 Vincennes<br>
-    SIREN 921 318 010 · <a href="mailto:deera.domotique@gmail.com" style="color:rgba(255,255,255,0.65);text-decoration:none">deera.domotique@gmail.com</a> · +33 7 69 53 77 73
+    SIREN 921 318 010 · <a href="mailto:deera.domotique@gmail.com" style="color:rgba(255,255,255,0.65);text-decoration:none">deera.domotique@gmail.com</a> · <a href="tel:+33769537773" style="color:rgba(255,255,255,0.65);text-decoration:none">+33 7 69 53 77 73</a>
   </div>
   <div class="footer-links">
     <a href="/">Site principal DEERA</a>
