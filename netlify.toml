@@ -2,6 +2,13 @@
   command = "npm run build"
   publish = "dist"
 
+# Sous-domaine shabbat.oristackforge.com → page /shabbat/
+[[redirects]]
+  from = "https://shabbat.oristackforge.com/*"
+  to = "/shabbat/:splat"
+  status = 200
+  force = true
+
 [[redirects]]
   from = "/*"
   to = "/index.html"
