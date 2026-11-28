@@ -68,8 +68,8 @@
       padding: 0.85rem 1.5rem;
       display: flex; align-items: center; justify-content: space-between;
     }
-    .nav-brand { font-weight: 900; font-size: 1.2rem; color: var(--blue); text-decoration: none; }
-    .nav-brand span { color: var(--purple); }
+    .nav-brand { text-decoration: none; display: flex; align-items: center; }
+    .nav-brand img { height: 2.75rem; width: auto; mix-blend-mode: multiply; }
     .nav-back {
       font-size: 0.875rem; color: #666; text-decoration: none; font-weight: 600;
       display: flex; align-items: center; gap: 0.4rem;
@@ -322,7 +322,7 @@
 
 <!-- ── Nav ── -->
 <nav class="nav">
-  <a href="/" class="nav-brand">DEE<span>RA</span></a>
+  <a href="/" class="nav-brand"><img src="/logo-deera.jpg" alt="DEERA" /></a>
   <a href="/" class="nav-back">← Site principal</a>
 </nav>
 
@@ -666,7 +666,7 @@
 
 <!-- ── Footer ── -->
 <footer>
-  <div class="footer-brand">DEERA</div>
+  <div class="footer-brand"><img src="/logo-deera.jpg" alt="DEERA" style="height:2.5rem;width:auto;mix-blend-mode:multiply;filter:brightness(0) invert(1);" /></div>
   <div class="footer-addr">
     DEERA SAS · 5 avenue de Paris, 94300 Vincennes<br>
     SIREN 921 318 010 · <a href="mailto:deera.domotique@gmail.com" style="color:rgba(255,255,255,0.65);text-decoration:none">deera.domotique@gmail.com</a> · +33 7 69 53 77 73
