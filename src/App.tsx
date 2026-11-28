@@ -357,6 +357,7 @@ function App() {
                 <img
                   src={p.logo}
                   alt={p.name}
+                  loading="lazy"
                   className="h-10 w-auto object-contain grayscale hover:grayscale-0 transition-all duration-300"
                   onError={e => { (e.target as HTMLImageElement).style.display = 'none'; }}
                 />
@@ -405,6 +406,7 @@ function App() {
                   <img
                     src={photoUrl(project.photos[0])}
                     alt={project.title}
+                    loading="lazy"
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                   />
                   <div className="absolute top-3 right-3 bg-black/60 text-white text-sm px-3 py-1 rounded-full backdrop-blur-sm">
@@ -687,8 +689,12 @@ function App() {
               </ul>
             </div>
           </div>
-          <div className="border-t border-gray-800 mt-8 pt-8 text-center text-gray-400 text-sm">
+          <div className="border-t border-gray-800 mt-8 pt-8 flex flex-col sm:flex-row items-center justify-between gap-3 text-gray-400 text-sm">
             <p>&copy; {new Date().getFullYear()} DEERA. Tous droits réservés.</p>
+            <div className="flex gap-4">
+              <a href="/mentions-legales.html" className="hover:text-white transition-colors">Mentions légales</a>
+              <a href="/privacy.html" className="hover:text-white transition-colors">Confidentialité</a>
+            </div>
           </div>
         </div>
       </footer>

@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Page introuvable – DEERA</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      background: linear-gradient(135deg, #7B2FBE 0%, #2A1F8F 100%);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      text-align: center;
+      padding: 2rem;
+    }
+    .card {
+      background: rgba(255,255,255,0.1);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255,255,255,0.2);
+      border-radius: 1.5rem;
+      padding: 3rem 2.5rem;
+      max-width: 480px;
+      width: 100%;
+    }
+    .code { font-size: 5rem; font-weight: 800; line-height: 1; opacity: 0.6; }
+    h1 { font-size: 1.5rem; font-weight: 700; margin: 1rem 0 0.5rem; }
+    p { opacity: 0.75; margin-bottom: 2rem; line-height: 1.6; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      background: white; color: #7B2FBE;
+      padding: 0.75rem 1.75rem; border-radius: 999px;
+      font-weight: 600; text-decoration: none; font-size: 1rem;
+      margin: 0.4rem;
+      transition: opacity 0.2s;
+    }
+    .btn:hover { opacity: 0.9; }
+    .btn-wa {
+      background: #25D366; color: white;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="code">404</div>
+    <h1>Page introuvable</h1>
+    <p>Cette page n'existe pas ou a été déplacée.<br>Retournez à l'accueil ou contactez-nous directement.</p>
+    <div>
+      <a href="/" class="btn">← Accueil</a>
+      <a href="https://api.whatsapp.com/message/JEQTCLRQLN5SF1?autoload=1&app_absent=0" target="_blank" class="btn btn-wa">
+        💬 Devis WhatsApp
+      </a>
+    </div>
+  </div>
+</body>
+</html>

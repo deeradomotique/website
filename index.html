@@ -4,6 +4,7 @@
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="alternate icon" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
     <!-- SEO principal -->
@@ -12,14 +13,14 @@
     <meta name="keywords" content="expert IT Paris, infogérance, cybersécurité, réseau WiFi professionnel, domotique Paris, maison intelligente, audiovisuel, Home Assistant, installation réseau, parc informatique" />
     <meta name="author" content="DEERA" />
     <meta name="robots" content="index, follow" />
-    <link rel="canonical" href="https://deeradomotique.netlify.app/" />
+    <link rel="canonical" href="https://deera.oristackforge.com/" />
 
     <!-- Open Graph -->
     <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://deeradomotique.netlify.app/" />
+    <meta property="og:url" content="https://deera.oristackforge.com/" />
     <meta property="og:title" content="DEERA – Expert IT, Réseaux & Bâtiment Connecté à Paris" />
     <meta property="og:description" content="Réseaux & infogérance, cybersécurité, audiovisuel, domotique. Solutions IT sur mesure à Paris." />
-    <meta property="og:image" content="https://deeradomotique.netlify.app/og-image.png" />
+    <meta property="og:image" content="https://deera.oristackforge.com/og-image.png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta property="og:locale" content="fr_FR" />
@@ -29,7 +30,90 @@
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="DEERA – Expert IT, Réseaux & Bâtiment Connecté à Paris" />
     <meta name="twitter:description" content="Réseaux & infogérance, cybersécurité, audiovisuel, domotique. Solutions IT sur mesure à Paris." />
-    <meta name="twitter:image" content="https://deeradomotique.netlify.app/og-image.png" />
+    <meta name="twitter:image" content="https://deera.oristackforge.com/og-image.png" />
+    <!-- Schema.org LocalBusiness -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "LocalBusiness",
+      "name": "DEERA",
+      "description": "Expert IT à Paris : réseaux & infogérance, cybersécurité, audiovisuel et domotique.",
+      "url": "https://deera.oristackforge.com",
+      "telephone": "+33769537773",
+      "email": "deera.domotique@gmail.com",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Paris",
+        "addressRegion": "Île-de-France",
+        "addressCountry": "FR"
+      },
+      "areaServed": {
+        "@type": "GeoCircle",
+        "geoMidpoint": {
+          "@type": "GeoCoordinates",
+          "latitude": 48.8566,
+          "longitude": 2.3522
+        },
+        "geoRadius": "50000"
+      },
+      "image": "https://deera.oristackforge.com/og-image.png",
+      "priceRange": "€€"
+    }
+    </script>
+
+    <!-- Google Analytics 4 (chargé uniquement après consentement) -->
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('consent', 'default', { analytics_storage: 'denied', ad_storage: 'denied' });
+      if (localStorage.getItem('cookie_consent') === 'accepted') {
+        gtag('consent', 'update', { analytics_storage: 'granted' });
+      }
+    </script>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
+    <script>
+      gtag('js', new Date());
+      gtag('config', 'G-XXXXXXXXXX');
+    </script>
+
+    <!-- Bandeau consentement cookies (CNIL) -->
+    <style>
+      #cookie-banner {
+        position: fixed; bottom: 0; left: 0; right: 0; z-index: 9999;
+        background: #1a1a2e; color: #fff;
+        padding: 1rem 1.5rem;
+        display: flex; align-items: center; justify-content: center;
+        gap: 1.5rem; flex-wrap: wrap; font-family: system-ui, sans-serif; font-size: 0.875rem;
+        box-shadow: 0 -2px 20px rgba(0,0,0,0.3);
+      }
+      #cookie-banner p { margin: 0; opacity: 0.85; max-width: 600px; }
+      #cookie-banner a { color: #a78bfa; }
+      .cookie-btn {
+        padding: 0.5rem 1.25rem; border-radius: 999px; font-weight: 600; cursor: pointer; border: none; font-size: 0.875rem;
+      }
+      .cookie-btn-accept { background: #7B2FBE; color: white; }
+      .cookie-btn-refuse { background: transparent; color: white; border: 1px solid rgba(255,255,255,0.4); }
+    </style>
+    <div id="cookie-banner" style="display:none">
+      <p>Nous utilisons Google Analytics pour mesurer l'audience. Vous pouvez accepter ou refuser ces cookies. <a href="/privacy.html">En savoir plus</a></p>
+      <div style="display:flex;gap:0.75rem">
+        <button class="cookie-btn cookie-btn-refuse" onclick="cookieChoice('refused')">Refuser</button>
+        <button class="cookie-btn cookie-btn-accept" onclick="cookieChoice('accepted')">Accepter</button>
+      </div>
+    </div>
+    <script>
+      (function() {
+        var consent = localStorage.getItem('cookie_consent');
+        if (!consent) document.getElementById('cookie-banner').style.display = 'flex';
+      })();
+      function cookieChoice(choice) {
+        localStorage.setItem('cookie_consent', choice);
+        document.getElementById('cookie-banner').style.display = 'none';
+        if (choice === 'accepted' && typeof gtag === 'function') {
+          gtag('consent', 'update', { analytics_storage: 'granted' });
+        }
+      }
+    </script>
   </head>
   <body>
     <div id="root"></div>
