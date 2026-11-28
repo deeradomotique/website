@@ -364,6 +364,31 @@
       *, *::before, *::after { transition: none !important; animation: none !important; }
       html { scroll-behavior: auto; }
     }
+
+    /* ── Demo screenshot ── */
+    .demo-section { background: #fff; padding: 4rem 1.5rem; }
+    .demo-inner { display: flex; align-items: center; gap: 3rem; flex-wrap: wrap; }
+    .demo-text { flex: 1; min-width: 260px; }
+    .demo-list { list-style: none; padding: 0; margin: 1.5rem 0 0; display: flex; flex-direction: column; gap: 0.6rem; }
+    .demo-list li { color: #444; font-size: 0.95rem; }
+    .demo-phone { flex-shrink: 0; display: flex; justify-content: center; }
+    .demo-phone img { width: 220px; border-radius: 2rem; box-shadow: 0 20px 60px rgba(0,0,0,0.18); }
+    @media (max-width: 600px) { .demo-inner { flex-direction: column-reverse; } .demo-phone img { width: 180px; } }
+
+    /* ── Avant / Après ── */
+    .avantapres-section { background: var(--warm-bg); padding: 4rem 1.5rem; }
+    .avantapres-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-top: 2rem; }
+    @media (max-width: 640px) { .avantapres-grid { grid-template-columns: 1fr; } }
+    .avantapres-card { border-radius: 1.25rem; padding: 1.75rem; }
+    .avantapres-card ul { list-style: none; padding: 0; margin: 1rem 0 0; display: flex; flex-direction: column; gap: 0.75rem; }
+    .avantapres-card li { font-size: 0.95rem; line-height: 1.5; }
+    .avantapres-title { font-weight: 800; font-size: 1.1rem; margin-bottom: 0.25rem; }
+    .avant { background: #fff0f0; border: 1.5px solid #fca5a5; }
+    .avant .avantapres-title { color: #dc2626; }
+    .avant li { color: #555; }
+    .apres { background: #f0fdf4; border: 1.5px solid #86efac; }
+    .apres .avantapres-title { color: #16a34a; }
+    .apres li { color: #333; font-weight: 500; }
   </style>
 </head>
 <body>
@@ -421,6 +446,57 @@
       </p>
       <div class="principe-highlight">
         🕯️ Deux plannings : un pour l'heure d'été, un pour l'heure d'hiver.
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Demo screenshot ── -->
+<section class="demo-section">
+  <div class="section-inner demo-inner">
+    <div class="demo-text">
+      <p class="section-label">En vrai</p>
+      <h2>Le bouton Shabbat sur votre téléphone</h2>
+      <p class="section-desc">Une seule action, une seule fois. Votre maison fait le reste jusqu'à la fin de Shabbat.</p>
+      <ul class="demo-list">
+        <li>✓ Accessible depuis n'importe où dans la maison</li>
+        <li>✓ Un bouton physique au mur possible aussi</li>
+        <li>✓ Interface en français, claire pour toute la famille</li>
+      </ul>
+    </div>
+    <div class="demo-phone">
+      <img src="mode-shabbat-app.webp" alt="Interface Mode Shabbat sur smartphone – DEERA" width="280" loading="lazy" />
+    </div>
+  </div>
+</section>
+
+<!-- ── Avant / Après ── -->
+<section class="avantapres-section">
+  <div class="section-inner">
+    <p class="section-label">La différence</p>
+    <h2>Avant et après l'installation</h2>
+    <div class="avantapres-grid">
+      <div class="avantapres-card avant">
+        <div class="avantapres-title">❌ Avant</div>
+        <ul>
+          <li>Se souvenir de tout éteindre chaque vendredi</li>
+          <li>Rentrer dans le noir (volets fermés trop tôt)</li>
+          <li>Des lumières allumées toute la nuit</li>
+          <li>Régler manuellement la plata avant Shabbat</li>
+          <li>Oublier un interrupteur et culpabiliser</li>
+          <li>Tout recommencer pour chaque fête</li>
+        </ul>
+      </div>
+      <div class="avantapres-card apres">
+        <div class="avantapres-title">✓ Avec DEERA</div>
+        <ul>
+          <li>1 bouton le vendredi soir, c'est tout</li>
+          <li>Les volets suivent les horaires automatiquement</li>
+          <li>Les lumières s'éteignent à l'heure exacte</li>
+          <li>La plata reste à la bonne température</li>
+          <li>Zéro oubli, zéro stress</li>
+          <li>Fonctionne aussi pour les fêtes de 2–3 jours</li>
+        </ul>
       </div>
     </div>
   </div>
