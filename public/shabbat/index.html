@@ -1,0 +1,717 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- SEO -->
+  <title>Mode Shabbat Domotique – DEERA Vincennes Paris</title>
+  <meta name="description" content="Votre maison gère Shabbat toute seule : lumières, volets, plata, protection anti-erreur. Un bouton le vendredi soir, et c'est tout. Installation discrète à Paris et Vincennes par DEERA." />
+  <meta name="keywords" content="domotique Shabbat, maison connectée Shabbat, mode Shabbat Paris, mode Shabbat Vincennes, home automation Shabbat, interrupteur Shabbat, domotique famille juive" />
+  <meta name="author" content="DEERA" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://deera.oristackforge.com/shabbat/" />
+
+  <!-- Open Graph / WhatsApp preview -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://deera.oristackforge.com/shabbat/" />
+  <meta property="og:title" content="Mode Shabbat – Votre maison vit Shabbat avec vous 🕯️" />
+  <meta property="og:description" content="Un seul bouton le vendredi : votre maison gère les lumières, les volets et la plata jusqu'à la fin de Shabbat. Installation discrète, zéro travaux." />
+  <meta property="og:image" content="https://deera.oristackforge.com/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:locale" content="fr_FR" />
+  <meta property="og:site_name" content="DEERA" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Mode Shabbat – DEERA Domotique" />
+  <meta name="twitter:description" content="Un bouton, et votre maison gère Shabbat toute seule." />
+  <meta name="twitter:image" content="https://deera.oristackforge.com/og-image.png" />
+
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ── Reset & base ── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Nunito', system-ui, sans-serif;
+      color: #1a1a2e;
+      background: #fff;
+      line-height: 1.6;
+    }
+
+    /* ── Tokens ── */
+    :root {
+      --purple: #7B2FBE;
+      --blue: #2A1F8F;
+      --gold: #D97706;
+      --gold-light: #FEF3C7;
+      --warm-bg: #FFFDF5;
+      --wa: #25D366;
+      --radius: 1.25rem;
+    }
+
+    /* ── Nav ── */
+    .nav {
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(255,255,255,0.95);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid #f0eaf8;
+      padding: 0.85rem 1.5rem;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .nav-brand { font-weight: 900; font-size: 1.2rem; color: var(--blue); text-decoration: none; }
+    .nav-brand span { color: var(--purple); }
+    .nav-back {
+      font-size: 0.875rem; color: #666; text-decoration: none; font-weight: 600;
+      display: flex; align-items: center; gap: 0.4rem;
+      padding: 0.4rem 0.9rem; border-radius: 999px; border: 1px solid #ddd;
+      transition: background 0.15s;
+    }
+    .nav-back:hover { background: #f5f0ff; }
+
+    /* ── Hero ── */
+    .hero {
+      background: linear-gradient(145deg, #2A1F8F 0%, #7B2FBE 55%, #9B4FDE 100%);
+      color: white;
+      padding: 4rem 1.5rem 5rem;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: radial-gradient(circle at 70% 30%, rgba(255,200,80,0.12) 0%, transparent 60%);
+      pointer-events: none;
+    }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 0.4rem;
+      background: rgba(255,255,255,0.15); border: 1px solid rgba(255,255,255,0.3);
+      border-radius: 999px; padding: 0.4rem 1rem; font-size: 0.875rem; font-weight: 700;
+      margin-bottom: 1.5rem;
+    }
+    .hero h1 {
+      font-size: clamp(2rem, 6vw, 3.5rem);
+      font-weight: 900; line-height: 1.1; margin-bottom: 1.25rem;
+    }
+    .hero h1 em { font-style: normal; color: #FCD34D; }
+    .hero-sub {
+      font-size: 1.15rem; opacity: 0.88; max-width: 540px; margin: 0 auto 2.5rem;
+    }
+    .hero-ctas { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+    .btn-wa {
+      display: inline-flex; align-items: center; gap: 0.6rem;
+      background: var(--wa); color: white;
+      padding: 0.9rem 1.75rem; border-radius: 999px;
+      font-weight: 800; font-size: 1rem; text-decoration: none;
+      box-shadow: 0 4px 20px rgba(37,211,102,0.4);
+      transition: transform 0.15s, box-shadow 0.15s;
+    }
+    .btn-wa:hover { transform: translateY(-2px); box-shadow: 0 6px 24px rgba(37,211,102,0.5); }
+    .btn-outline {
+      display: inline-flex; align-items: center; gap: 0.4rem;
+      border: 2px solid rgba(255,255,255,0.5); color: white;
+      padding: 0.9rem 1.5rem; border-radius: 999px;
+      font-weight: 700; font-size: 1rem; text-decoration: none;
+      transition: background 0.15s;
+    }
+    .btn-outline:hover { background: rgba(255,255,255,0.1); }
+
+    /* ── Sections ── */
+    section { padding: 4rem 1.5rem; }
+    .section-inner { max-width: 900px; margin: 0 auto; }
+    .section-label {
+      font-size: 0.8rem; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase;
+      color: var(--purple); margin-bottom: 0.5rem;
+    }
+    h2 { font-size: clamp(1.6rem, 4vw, 2.2rem); font-weight: 900; color: var(--blue); margin-bottom: 0.5rem; }
+    .section-desc { color: #666; font-size: 1.05rem; margin-bottom: 2.5rem; }
+
+    /* ── Principe ── */
+    .principe-bg { background: var(--warm-bg); }
+    .principe-card {
+      background: white; border-radius: var(--radius); padding: 2rem 2.5rem;
+      box-shadow: 0 2px 20px rgba(42,31,143,0.08); border: 1px solid #f0eaf8;
+    }
+    .principe-card p { font-size: 1.05rem; color: #333; margin-bottom: 1rem; }
+    .principe-card p:last-child { margin-bottom: 0; }
+    .principe-card strong { color: var(--purple); }
+    .principe-highlight {
+      background: var(--gold-light); border-left: 4px solid var(--gold);
+      border-radius: 0.75rem; padding: 1rem 1.5rem; margin-top: 1.5rem;
+      font-weight: 700; color: #92400E; font-size: 1rem;
+    }
+
+    /* ── Fonctions ── */
+    .fonctions-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 1.25rem;
+    }
+    .fonction-card {
+      background: white; border-radius: var(--radius);
+      border: 1.5px solid #f0eaf8; padding: 1.5rem;
+      display: flex; gap: 1rem; align-items: flex-start;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.04);
+      transition: box-shadow 0.2s, transform 0.2s;
+    }
+    .fonction-card:hover { box-shadow: 0 6px 24px rgba(123,47,190,0.12); transform: translateY(-2px); }
+    .fonction-icon {
+      width: 2.75rem; height: 2.75rem; border-radius: 0.75rem;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.4rem; flex-shrink: 0;
+    }
+    .icon-purple { background: #f3e8ff; }
+    .icon-blue { background: #ede9fe; }
+    .icon-gold { background: #fef3c7; }
+    .icon-green { background: #dcfce7; }
+    .fonction-card h3 { font-size: 0.95rem; font-weight: 800; color: var(--blue); margin-bottom: 0.3rem; }
+    .fonction-card p { font-size: 0.875rem; color: #555; }
+
+    /* ── Fiabilité ── */
+    .fiabilite-bg { background: linear-gradient(135deg, #2A1F8F 0%, #7B2FBE 100%); color: white; }
+    .fiabilite-bg h2 { color: white; }
+    .fiabilite-bg .section-label { color: #c4b5fd; }
+    .fiabilite-bg .section-desc { color: rgba(255,255,255,0.75); }
+    .fiabilite-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1.5rem; }
+    .fiabilite-card {
+      background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2);
+      border-radius: var(--radius); padding: 1.75rem;
+    }
+    .fiabilite-card .icon { font-size: 2rem; margin-bottom: 0.75rem; }
+    .fiabilite-card h3 { font-size: 1.05rem; font-weight: 800; margin-bottom: 0.5rem; }
+    .fiabilite-card p { font-size: 0.9rem; opacity: 0.85; }
+
+    /* ── Discrétion ── */
+    .discretion-bg { background: var(--warm-bg); }
+    .discretion-inner {
+      display: flex; gap: 2.5rem; align-items: center; flex-wrap: wrap;
+    }
+    .discretion-text { flex: 1; min-width: 260px; }
+    .discretion-text p { color: #444; margin-bottom: 0.75rem; font-size: 1rem; }
+    .discretion-visual {
+      flex: 0 0 auto; background: white; border-radius: var(--radius);
+      border: 1.5px solid #f0eaf8; padding: 2rem 2.5rem; text-align: center;
+      box-shadow: 0 2px 16px rgba(0,0,0,0.05);
+    }
+    .discretion-visual .big-icon { font-size: 3.5rem; }
+    .discretion-visual p { font-size: 0.875rem; color: #666; margin-top: 0.75rem; max-width: 160px; }
+
+    /* ── Étapes ── */
+    .etapes-list { display: flex; flex-direction: column; gap: 1.5rem; }
+    .etape {
+      display: flex; gap: 1.25rem; align-items: flex-start;
+      background: white; border-radius: var(--radius);
+      border: 1.5px solid #f0eaf8; padding: 1.5rem;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.04);
+    }
+    .etape-num {
+      width: 2.75rem; height: 2.75rem; border-radius: 50%; flex-shrink: 0;
+      background: linear-gradient(135deg, var(--blue), var(--purple));
+      color: white; font-weight: 900; font-size: 1.1rem;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .etape-content h3 { font-size: 1rem; font-weight: 800; color: var(--blue); margin-bottom: 0.3rem; }
+    .etape-content p { font-size: 0.9rem; color: #555; }
+
+    /* ── FAQ ── */
+    .faq-bg { background: var(--warm-bg); }
+    .faq-list { display: flex; flex-direction: column; gap: 0.75rem; }
+    details {
+      background: white; border-radius: 0.9rem; border: 1.5px solid #f0eaf8;
+      overflow: hidden;
+    }
+    summary {
+      cursor: pointer; padding: 1.1rem 1.5rem;
+      font-weight: 700; font-size: 0.975rem; color: var(--blue);
+      list-style: none; display: flex; justify-content: space-between; align-items: center;
+      gap: 1rem;
+    }
+    summary::-webkit-details-marker { display: none; }
+    summary::after {
+      content: '+'; font-size: 1.3rem; font-weight: 400; flex-shrink: 0;
+      color: var(--purple); transition: transform 0.2s;
+    }
+    details[open] summary::after { content: '−'; }
+    .faq-answer { padding: 0 1.5rem 1.25rem; color: #555; font-size: 0.9rem; line-height: 1.7; }
+
+    /* ── CTA / Contact ── */
+    .cta-bg { background: white; }
+    .cta-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 2rem; }
+    .cta-wa-card {
+      background: linear-gradient(135deg, #22C55E, #16A34A); color: white;
+      border-radius: var(--radius); padding: 2.5rem 2rem; text-align: center;
+    }
+    .cta-wa-card .wa-icon { font-size: 3rem; margin-bottom: 1rem; }
+    .cta-wa-card h3 { font-size: 1.3rem; font-weight: 900; margin-bottom: 0.5rem; }
+    .cta-wa-card p { opacity: 0.9; margin-bottom: 1.75rem; font-size: 0.95rem; }
+    .btn-wa-big {
+      display: inline-flex; align-items: center; gap: 0.6rem;
+      background: white; color: #16A34A;
+      padding: 0.9rem 2rem; border-radius: 999px;
+      font-weight: 800; font-size: 1rem; text-decoration: none;
+      transition: opacity 0.15s;
+    }
+    .btn-wa-big:hover { opacity: 0.9; }
+    .cta-form-card {
+      background: white; border-radius: var(--radius); padding: 2rem;
+      border: 1.5px solid #f0eaf8; box-shadow: 0 2px 20px rgba(0,0,0,0.06);
+    }
+    .cta-form-card h3 { font-size: 1.1rem; font-weight: 800; color: var(--blue); margin-bottom: 0.4rem; }
+    .cta-form-card .form-note { font-size: 0.8rem; color: #888; margin-bottom: 1.5rem; }
+    .form-field { display: flex; flex-direction: column; gap: 0.3rem; margin-bottom: 1rem; }
+    .form-field label { font-size: 0.8rem; font-weight: 700; color: #555; }
+    .form-field input, .form-field select, .form-field textarea {
+      padding: 0.7rem 1rem; border-radius: 0.6rem; border: 1.5px solid #e5e5ef;
+      font-family: inherit; font-size: 0.95rem; color: #1a1a2e;
+      outline: none; transition: border-color 0.15s;
+      background: #fafafa;
+    }
+    .form-field input:focus, .form-field select:focus, .form-field textarea:focus {
+      border-color: var(--purple); background: white;
+    }
+    .form-field textarea { resize: vertical; min-height: 80px; }
+    .btn-submit {
+      width: 100%; padding: 0.9rem; border-radius: 999px;
+      background: linear-gradient(135deg, var(--blue), var(--purple));
+      color: white; font-weight: 800; font-size: 1rem; border: none;
+      cursor: pointer; font-family: inherit; transition: opacity 0.15s;
+    }
+    .btn-submit:hover { opacity: 0.9; }
+    .btn-submit:disabled { opacity: 0.6; cursor: default; }
+    .rgpd-note { font-size: 0.75rem; color: #999; margin-top: 0.75rem; line-height: 1.5; }
+    #form-success {
+      display: none; text-align: center; padding: 2rem 1rem;
+      background: #f0fdf4; border-radius: 0.9rem; border: 1.5px solid #bbf7d0;
+    }
+    #form-success .success-icon { font-size: 3rem; }
+    #form-success h4 { font-size: 1.1rem; font-weight: 800; color: #15803d; margin: 0.5rem 0 0.3rem; }
+    #form-success p { color: #166534; font-size: 0.9rem; }
+
+    /* ── Footer ── */
+    footer {
+      background: var(--blue); color: white; padding: 2.5rem 1.5rem;
+      text-align: center;
+    }
+    footer .footer-brand { font-size: 1.3rem; font-weight: 900; margin-bottom: 0.5rem; }
+    footer .footer-addr { font-size: 0.8rem; opacity: 0.65; margin-bottom: 1.25rem; line-height: 1.8; }
+    footer .footer-links { display: flex; gap: 1.25rem; justify-content: center; flex-wrap: wrap; margin-bottom: 1.5rem; }
+    footer .footer-links a { color: rgba(255,255,255,0.65); text-decoration: none; font-size: 0.8rem; }
+    footer .footer-links a:hover { color: white; }
+    footer .footer-copy { font-size: 0.75rem; opacity: 0.45; }
+
+    /* ── Utils ── */
+    @media (max-width: 600px) {
+      .hero { padding: 2.5rem 1.25rem 3.5rem; }
+      section { padding: 3rem 1.25rem; }
+      .principe-card { padding: 1.5rem; }
+      .discretion-inner { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ── Nav ── -->
+<nav class="nav">
+  <a href="/" class="nav-brand">DEE<span>RA</span></a>
+  <a href="/" class="nav-back">← Site principal</a>
+</nav>
+
+<!-- ── Hero ── -->
+<section class="hero">
+  <div class="section-inner">
+    <div class="hero-badge">🕯️ Domotique Shabbat</div>
+    <h1>
+      Un bouton.<br>
+      <em>Shabbat peut commencer.</em>
+    </h1>
+    <p class="hero-sub">
+      Votre maison vit Shabbat avec vous — lumières, volets, plata, protection anti-erreur.
+      Le vendredi, vous appuyez une fois. Après, elle s'occupe de tout jusqu'à la fin de Shabbat.
+    </p>
+    <div class="hero-ctas">
+      <a href="https://wa.me/33769537773?text=Bonjour%2C%20je%20suis%20int%C3%A9ress%C3%A9%20par%20le%20mode%20Shabbat%20pour%20ma%20maison" target="_blank" rel="noopener" class="btn-wa">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M11.999 2C6.477 2 2 6.477 2 12c0 1.989.574 3.842 1.565 5.408L2 22l4.713-1.535A9.956 9.956 0 0012 22c5.523 0 10-4.477 10-10S17.523 2 11.999 2z"/></svg>
+        En parler sur WhatsApp
+      </a>
+      <a href="#fonctions" class="btn-outline">Découvrir le fonctionnement →</a>
+    </div>
+  </div>
+</section>
+
+<!-- ── Le principe ── -->
+<section class="principe-bg">
+  <div class="section-inner">
+    <p class="section-label">Le concept</p>
+    <h2>Un bouton, et votre maison gère Shabbat</h2>
+    <p class="section-desc">Simple pour toute la famille, même ceux qui n'aiment pas la technologie.</p>
+    <div class="principe-card">
+      <p>
+        Le vendredi, avant l'allumage des bougies, quelqu'un appuie une seule fois sur <strong>« Mode Shabbat »</strong> — sur le téléphone ou sur un bouton dédié au mur. C'est tout.
+      </p>
+      <p>
+        À partir de ce moment, la maison suit son programme précis : les lumières s'allument et s'éteignent aux bonnes heures, les volets bougent seuls, la plata chauffe pour les repas, les chambres restent éteintes la nuit. <strong>Personne n'a besoin de toucher un interrupteur.</strong>
+      </p>
+      <p>
+        Samedi soir, à la fin de Shabbat, le mode se désactive automatiquement et vous retrouvez votre maison en fonctionnement normal.
+      </p>
+      <div class="principe-highlight">
+        🕯️ Les horaires s'adaptent automatiquement été comme hiver, et pour les fêtes de 2 jours.
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Fonctions ── -->
+<section id="fonctions">
+  <div class="section-inner">
+    <p class="section-label">Ce que fait votre maison</p>
+    <h2>Tout est prévu, rien n'est laissé au hasard</h2>
+    <p class="section-desc">Chaque aspect du Shabbat est pris en charge selon vos habitudes.</p>
+
+    <div class="fonctions-grid">
+
+      <div class="fonction-card">
+        <div class="fonction-icon icon-gold">💡</div>
+        <div>
+          <h3>Lumières des pièces de vie</h3>
+          <p>Salon, salle à manger : allumées avant l'entrée de Shabbat, éteintes aux heures choisies pour les repas et la nuit.</p>
+        </div>
+      </div>
+
+      <div class="fonction-card">
+        <div class="fonction-icon icon-blue">🛏️</div>
+        <div>
+          <h3>Chambres éteintes</h3>
+          <p>Les chambres restent éteintes pendant tout Shabbat. Une veilleuse douce peut rester allumée pour les enfants si vous le souhaitez.</p>
+        </div>
+      </div>
+
+      <div class="fonction-card">
+        <div class="fonction-icon icon-purple">🚿</div>
+        <div>
+          <h3>Toilettes & salle de bain</h3>
+          <p>Lumière douce maintenue allumée en permanence durant tout Shabbat, pour le confort et la sécurité de tous.</p>
+        </div>
+      </div>
+
+      <div class="fonction-card">
+        <div class="fonction-icon icon-green">🛡️</div>
+        <div>
+          <h3>Protection anti-erreur</h3>
+          <p>Si quelqu'un touche par mégarde un interrupteur, la maison remet immédiatement l'état prévu. Elle se corrige seule, sans intervention.</p>
+        </div>
+      </div>
+
+      <div class="fonction-card">
+        <div class="fonction-icon icon-gold">🍲</div>
+        <div>
+          <h3>Plata & cuisine</h3>
+          <p>La plata chauffe automatiquement aux heures des repas. La bouilloire est coupée en fin de Shabbat si elle est connectée.</p>
+        </div>
+      </div>
+
+      <div class="fonction-card">
+        <div class="fonction-icon icon-purple">🪟</div>
+        <div>
+          <h3>Volets automatiques</h3>
+          <p>Les volets s'ouvrent et se ferment selon vos habitudes : heure du lever, des repas, du coucher, de la nuit.</p>
+        </div>
+      </div>
+
+      <div class="fonction-card">
+        <div class="fonction-icon icon-blue">📅</div>
+        <div>
+          <h3>Horaires été / hiver & fêtes</h3>
+          <p>Les horaires de Shabbat changent chaque semaine selon votre ville. Le système se met à jour automatiquement, y compris pour les fêtes de 2 jours.</p>
+        </div>
+      </div>
+
+      <div class="fonction-card">
+        <div class="fonction-icon icon-green">📱</div>
+        <div>
+          <h3>Pilotage en semaine</h3>
+          <p>En dehors de Shabbat, vous contrôlez tout depuis votre téléphone. Allumez le salon avant de rentrer, baissez les volets d'un seul geste.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ── Fiabilité ── -->
+<section class="fiabilite-bg">
+  <div class="section-inner">
+    <p class="section-label">Fiabilité</p>
+    <h2>Conçu pour ne jamais vous décevoir</h2>
+    <p class="section-desc">Deux garanties qui font toute la différence.</p>
+    <div class="fiabilite-grid">
+
+      <div class="fiabilite-card">
+        <div class="icon">📶</div>
+        <h3>Fonctionne sans internet</h3>
+        <p>
+          Toute la logique tourne en local, sur un serveur chez vous. La box internet peut tomber en panne, le Mode Shabbat continue sans interruption.
+        </p>
+      </div>
+
+      <div class="fiabilite-card">
+        <div class="icon">⚡</div>
+        <h3>Reprise après coupure de courant</h3>
+        <p>
+          Si l'électricité est coupée puis revient en cours de Shabbat, la maison reprend l'état prévu pour <em>cette heure-là</em>. Elle ne rejoue jamais une action passée — pas de lumières qui clignoteront brusquement.
+        </p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ── Discrétion ── -->
+<section class="discretion-bg">
+  <div class="section-inner">
+    <p class="section-label">Installation</p>
+    <h2>Discret, sans travaux</h2>
+    <div class="discretion-inner">
+      <div class="discretion-text">
+        <p>
+          Pas besoin de refaire l'installation électrique. Nous remplaçons vos interrupteurs existants par des modèles connectés — comme le <strong>Legrand Céliane</strong> ou <strong>Bticino</strong> — qui s'encastrent dans les mêmes boîtiers.
+        </p>
+        <p>
+          Le résultat est identique à vos interrupteurs actuels : vos invités ne voient aucune différence. En semaine, ils fonctionnent normalement au toucher. En Mode Shabbat, ils sont désactivés.
+        </p>
+        <p>
+          <strong>Une installation électrique aux normes est nécessaire.</strong> Nous vérifions cela lors de la visite initiale, sans frais.
+        </p>
+      </div>
+      <div class="discretion-visual">
+        <div class="big-icon">🔌</div>
+        <p>Mêmes boîtiers, mêmes plaques, interrupteurs connectés invisibles</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Étapes ── -->
+<section id="etapes">
+  <div class="section-inner">
+    <p class="section-label">Notre processus</p>
+    <h2>Comment ça se passe</h2>
+    <p class="section-desc">De la première visite jusqu'au premier Shabbat serein.</p>
+    <div class="etapes-list">
+
+      <div class="etape">
+        <div class="etape-num">1</div>
+        <div class="etape-content">
+          <h3>Visite et étude du logement</h3>
+          <p>Nous venons chez vous, nous écoutons vos habitudes, nous vérifions l'installation électrique et les pièces concernées. Pas de jargon technique.</p>
+        </div>
+      </div>
+
+      <div class="etape">
+        <div class="etape-num">2</div>
+        <div class="etape-content">
+          <h3>Devis clair et détaillé</h3>
+          <p>Vous recevez un devis précis avec le matériel, la pose et la configuration. Pas de surprise.</p>
+        </div>
+      </div>
+
+      <div class="etape">
+        <div class="etape-num">3</div>
+        <div class="etape-content">
+          <h3>Installation et réglage</h3>
+          <p>Nos techniciens installent les interrupteurs connectés et configurent les horaires avec vous, pièce par pièce, selon vos habitudes exactes.</p>
+        </div>
+      </div>
+
+      <div class="etape">
+        <div class="etape-num">4</div>
+        <div class="etape-content">
+          <h3>Accompagnement dans la durée</h3>
+          <p>Vous pouvez nous appeler à tout moment. Ajout d'une pièce, changement d'habitude, question sur le fonctionnement : on s'en occupe.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ── FAQ ── -->
+<section class="faq-bg" id="faq">
+  <div class="section-inner">
+    <p class="section-label">Questions fréquentes</p>
+    <h2>Tout ce que vous voulez savoir</h2>
+    <p class="section-desc"></p>
+    <div class="faq-list">
+
+      <details>
+        <summary>Que se passe-t-il si internet tombe en panne pendant Shabbat ?</summary>
+        <div class="faq-answer">
+          Rien de particulier. Toute la logique fonctionne en local, sur un mini-serveur installé chez vous. La connexion internet n'est pas nécessaire pour que le Mode Shabbat tourne. Elle est utile uniquement pour le pilotage à distance en semaine.
+        </div>
+      </details>
+
+      <details>
+        <summary>Que se passe-t-il en cas de coupure de courant ?</summary>
+        <div class="faq-answer">
+          Quand le courant revient, le système regarde l'heure qu'il est et remet la maison dans l'état prévu pour ce moment de Shabbat. Il ne rejoue jamais des actions passées. Par exemple, si les lumières devaient être éteintes à cette heure-là, elles seront éteintes — même si elles étaient allumées avant la coupure.
+        </div>
+      </details>
+
+      <details>
+        <summary>Peut-on changer les horaires facilement ?</summary>
+        <div class="faq-answer">
+          Oui. Les horaires liés au coucher du soleil (entrée et sortie de Shabbat) se mettent à jour automatiquement chaque semaine. Pour vos habitudes personnelles (heure du repas, heure de coucher des enfants…), nous configurons tout avec vous lors de l'installation, et vous pouvez nous demander de les modifier à tout moment.
+        </div>
+      </details>
+
+      <details>
+        <summary>Est-ce compatible avec mon installation électrique actuelle ?</summary>
+        <div class="faq-answer">
+          Dans la grande majorité des cas, oui. La seule condition est que l'installation électrique soit aux normes (NF C 15-100). Nous vérifions cela lors de la visite initiale, gratuitement. Si des travaux de mise en conformité sont nécessaires, nous vous le disons clairement avant tout engagement.
+        </div>
+      </details>
+
+      <details>
+        <summary>Peut-on piloter la maison à distance en semaine ?</summary>
+        <div class="faq-answer">
+          Oui. En dehors de Shabbat, vous pilotez tout depuis votre smartphone : allumer la lumière avant de rentrer, baisser les volets d'un geste, programmer le salon pour le dîner. Le Mode Shabbat est une fonctionnalité parmi d'autres de votre installation domotique.
+        </div>
+      </details>
+
+      <details>
+        <summary>Est-ce que cela fonctionne pour Roch Hachana, Yom Kippour, les autres fêtes ?</summary>
+        <div class="faq-answer">
+          Oui. Le système prend en charge les fêtes de 2 jours et toutes les haggim. Les horaires sont recalculés selon les zmanim de votre ville. Il suffit d'activer le mode la veille de la fête comme vous le faites pour Shabbat.
+        </div>
+      </details>
+
+    </div>
+  </div>
+</section>
+
+<!-- ── CTA Final ── -->
+<section id="contact" class="cta-bg">
+  <div class="section-inner">
+    <p class="section-label" style="text-align:center">Prêt à commencer ?</p>
+    <h2 style="text-align:center;margin-bottom:0.5rem">Parlons de votre projet</h2>
+    <p class="section-desc" style="text-align:center;margin-bottom:2.5rem">Première conversation sans engagement, réponse rapide.</p>
+
+    <div class="cta-grid">
+
+      <!-- WhatsApp -->
+      <div class="cta-wa-card">
+        <div class="wa-icon">💬</div>
+        <h3>Réponse rapide garantie</h3>
+        <p>Envoyez-nous un message WhatsApp. Nous vous répondons rapidement et pouvons fixer une visite à votre convenance.</p>
+        <a href="https://wa.me/33769537773?text=Bonjour%2C%20je%20suis%20int%C3%A9ress%C3%A9%20par%20le%20mode%20Shabbat%20pour%20ma%20maison" target="_blank" rel="noopener" class="btn-wa-big">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M11.999 2C6.477 2 2 6.477 2 12c0 1.989.574 3.842 1.565 5.408L2 22l4.713-1.535A9.956 9.956 0 0012 22c5.523 0 10-4.477 10-10S17.523 2 11.999 2z"/></svg>
+          Écrire sur WhatsApp
+        </a>
+      </div>
+
+      <!-- Form -->
+      <div class="cta-form-card">
+        <h3>Ou laissez-nous vos coordonnées</h3>
+        <p class="form-note">Nous vous rappelons sous 24 h.</p>
+
+        <div id="form-success">
+          <div class="success-icon">✅</div>
+          <h4>Message bien reçu !</h4>
+          <p>Nous vous contacterons très prochainement. À bientôt.</p>
+        </div>
+
+        <form id="shabbat-form" name="shabbat-contact" method="POST" data-netlify="true" netlify-honeypot="bot-field">
+          <input type="hidden" name="form-name" value="shabbat-contact" />
+          <input type="hidden" name="bot-field" style="display:none" />
+
+          <div class="form-field">
+            <label for="nom">Votre nom *</label>
+            <input type="text" id="nom" name="nom" placeholder="Prénom et nom" required />
+          </div>
+
+          <div class="form-field">
+            <label for="telephone">Téléphone *</label>
+            <input type="tel" id="telephone" name="telephone" placeholder="06 xx xx xx xx" required />
+          </div>
+
+          <div class="form-field">
+            <label for="ville">Ville *</label>
+            <input type="text" id="ville" name="ville" placeholder="Vincennes, Paris, Maisons-Alfort…" required />
+          </div>
+
+          <div class="form-field">
+            <label for="message">Votre message (facultatif)</label>
+            <textarea id="message" name="message" placeholder="Dites-nous quelques mots sur votre logement ou votre projet…"></textarea>
+          </div>
+
+          <button type="submit" class="btn-submit" id="submit-btn">Envoyer ma demande</button>
+
+          <p class="rgpd-note">
+            Vos données sont utilisées uniquement pour vous recontacter au sujet de votre demande. Conformément au RGPD, vous pouvez exercer votre droit d'accès ou de suppression à tout moment en écrivant à <a href="mailto:deera.domotique@gmail.com">deera.domotique@gmail.com</a>.
+          </p>
+        </form>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ── Footer ── -->
+<footer>
+  <div class="footer-brand">DEERA</div>
+  <div class="footer-addr">
+    DEERA SAS · 5 avenue de Paris, 94300 Vincennes<br>
+    SIREN 921 318 010 · <a href="mailto:deera.domotique@gmail.com" style="color:rgba(255,255,255,0.65);text-decoration:none">deera.domotique@gmail.com</a> · +33 7 69 53 77 73
+  </div>
+  <div class="footer-links">
+    <a href="/">Site principal DEERA</a>
+    <a href="/mentions-legales.html">Mentions légales</a>
+    <a href="/privacy.html">Confidentialité</a>
+  </div>
+  <div class="footer-copy">&copy; 2026 DEERA SAS. Tous droits réservés.</div>
+</footer>
+
+<script>
+  /* ── Form AJAX submission ── */
+  const form = document.getElementById('shabbat-form');
+  const submitBtn = document.getElementById('submit-btn');
+  const successBox = document.getElementById('form-success');
+
+  form.addEventListener('submit', async function(e) {
+    e.preventDefault();
+    submitBtn.disabled = true;
+    submitBtn.textContent = 'Envoi en cours…';
+
+    try {
+      const body = new URLSearchParams(new FormData(form)).toString();
+      const res = await fetch(window.location.pathname, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body
+      });
+      if (res.ok) {
+        form.style.display = 'none';
+        successBox.style.display = 'block';
+      } else {
+        throw new Error();
+      }
+    } catch {
+      submitBtn.disabled = false;
+      submitBtn.textContent = 'Réessayer';
+      alert('Une erreur est survenue. Contactez-nous directement sur WhatsApp ou par email.');
+    }
+  });
+</script>
+
+</body>
+</html>

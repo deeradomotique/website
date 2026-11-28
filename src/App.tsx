@@ -678,6 +678,11 @@ function App() {
                 {[['#poles','Expertises'],['#pourquoi-nous','Pourquoi Nous'],['#realisations','Réalisations'],['#contact','Contact']].map(([href, label]) => (
                   <li key={href}><a href={href} className="text-gray-300 hover:text-white transition-colors">{label}</a></li>
                 ))}
+                <li>
+                  <a href="/shabbat/" className="text-yellow-300 hover:text-white transition-colors font-semibold">
+                    🕯️ Mode Shabbat
+                  </a>
+                </li>
               </ul>
             </div>
             <div>
