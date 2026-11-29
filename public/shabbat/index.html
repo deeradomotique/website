@@ -390,16 +390,6 @@
     .schema-title { font-weight: 800; font-size: 0.95rem; color: #2A1F8F; }
     .schema-desc { font-size: 0.85rem; color: #666; line-height: 1.55; }
 
-    /* ── Demo screenshot ── */
-    .demo-section { background: #fff; padding: 4rem 1.5rem; }
-    .demo-inner { display: flex; align-items: center; gap: 3rem; flex-wrap: wrap; }
-    .demo-text { flex: 1; min-width: 260px; }
-    .demo-list { list-style: none; padding: 0; margin: 1.5rem 0 0; display: flex; flex-direction: column; gap: 0.6rem; }
-    .demo-list li { color: #444; font-size: 0.95rem; }
-    .demo-phone { flex-shrink: 0; display: flex; justify-content: center; }
-    .demo-phone img { width: 220px; border-radius: 2rem; box-shadow: 0 20px 60px rgba(0,0,0,0.18); }
-    @media (max-width: 600px) { .demo-inner { flex-direction: column-reverse; } .demo-phone img { width: 180px; } }
-
     /* ── Avant / Après ── */
     .avantapres-section { background: var(--warm-bg); padding: 4rem 1.5rem; }
     .avantapres-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-top: 2rem; }
@@ -429,55 +419,15 @@
 
     /* ── Simulateur interactif ── */
     .sim-section { background: #faf8ff; padding: 4rem 1.5rem; }
-    .sim-layout {
-      display: grid; grid-template-columns: 1fr 1fr;
-      gap: 2.5rem; align-items: start;
-      margin-top: 2.5rem; max-width: 860px; margin-left: auto; margin-right: auto;
-    }
-    @media (max-width: 680px) { .sim-layout { grid-template-columns: 1fr; } }
-    .sim-floor-label { font-size: 0.72rem; font-weight: 800; color: #9ca3af; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 0.6rem; }
-    .sim-apt {
-      display: grid;
-      grid-template-areas: "salon sdb" "salon cuisine" "chambre sanitaires";
-      gap: 3px; background: #c4b5fd;
-      border: 2px solid #c4b5fd; border-radius: 1rem; overflow: hidden;
-    }
-    .sim-piece {
-      background: #ede9fe; display: flex; flex-direction: column;
-      align-items: center; justify-content: center;
-      gap: 0.3rem; padding: 1rem 0.5rem;
-      transition: background 0.8s ease; position: relative; overflow: hidden; min-height: 80px;
-    }
-    .sim-piece::before {
-      content: ''; position: absolute; inset: 0;
-      background: radial-gradient(circle at 50% 25%, rgba(251,191,36,0.45) 0%, transparent 70%);
-      opacity: 0; transition: opacity 0.8s ease; pointer-events: none;
-    }
-    .sim-salon    { grid-area: salon; }
-    .sim-sdb      { grid-area: sdb; }
-    .sim-cuisine  { grid-area: cuisine; }
-    .sim-chambre  { grid-area: chambre; }
-    .sim-sanitaires { grid-area: sanitaires; }
-    .sim-piece.on { background: #fff8e7; }
-    .sim-piece.on::before { opacity: 1; }
-    .sim-piece.off { background: #d9d4f0; }
-    .sim-piece.dim { background: #f3eeff; }
-    .sim-bulb { width: 1.3rem; height: 1.3rem; border-radius: 50%; background: #a89fd4; transition: background 0.6s ease, box-shadow 0.6s ease; position: relative; z-index: 1; }
-    .sim-piece.on .sim-bulb { background: #fbbf24; box-shadow: 0 0 10px rgba(251,191,36,0.9), 0 0 20px rgba(251,191,36,0.4); }
-    .sim-piece.off .sim-bulb { background: #9c94c8; opacity: 0.25; }
-    .sim-piece.dim .sim-bulb { background: #c084fc; box-shadow: 0 0 7px rgba(192,132,252,0.7); }
-    .sim-piece-name { font-size: 0.7rem; font-weight: 700; color: #7c3aed; opacity: 0.65; text-align: center; position: relative; z-index: 1; transition: color 0.4s; }
-    .sim-piece.on .sim-piece-name { color: #92400e; opacity: 0.9; }
-    .sim-piece.off .sim-piece-name { color: #6d6499; opacity: 0.6; }
-    .sim-piece.dim .sim-piece-name { color: #6b21a8; opacity: 0.75; }
-    .sim-controls { display: flex; flex-direction: column; gap: 1rem; }
+    .sim-wrap { max-width: 900px; margin: 0 auto; }
+    .sim-btn-wrap { display: flex; justify-content: center; margin-bottom: 2rem; }
     .sim-btn {
-      display: flex; align-items: center; justify-content: center; gap: 0.75rem;
-      padding: 1.1rem 2rem; border-radius: 999px; border: none; cursor: pointer;
+      display: inline-flex; align-items: center; gap: 0.75rem;
+      padding: 1.1rem 2.5rem; border-radius: 999px; border: none; cursor: pointer;
       background: linear-gradient(135deg, var(--blue), var(--purple));
-      color: white; font-size: 1rem; font-weight: 800; font-family: inherit;
+      color: white; font-size: 1.05rem; font-weight: 800; font-family: inherit;
       box-shadow: 0 4px 20px rgba(123,47,190,0.4);
-      transition: transform 0.2s, box-shadow 0.3s; width: 100%;
+      transition: transform 0.2s, box-shadow 0.3s; min-width: 260px; justify-content: center;
     }
     .sim-btn:hover { transform: translateY(-1px); }
     .sim-btn:active { transform: scale(0.98); }
@@ -487,23 +437,95 @@
       animation: simPulse 2.5s ease-in-out infinite;
     }
     @keyframes simPulse {
-      0%, 100% { box-shadow: 0 4px 20px rgba(217,119,6,0.4); }
-      50%       { box-shadow: 0 6px 32px rgba(217,119,6,0.65), 0 0 50px rgba(217,119,6,0.15); }
+      0%,100% { box-shadow: 0 4px 20px rgba(217,119,6,0.4); }
+      50% { box-shadow: 0 6px 32px rgba(217,119,6,0.65), 0 0 50px rgba(217,119,6,0.15); }
     }
-    .sim-dot { width: 9px; height: 9px; border-radius: 50%; background: rgba(255,255,255,0.4); transition: background 0.3s, box-shadow 0.3s; flex-shrink: 0; }
+    .sim-dot { width: 9px; height: 9px; border-radius: 50%; background: rgba(255,255,255,0.4); transition: background 0.3s; flex-shrink: 0; }
     .sim-btn.active .sim-dot { background: white; box-shadow: 0 0 5px white; }
-    .sim-hint { font-size: 0.75rem; color: #9ca3af; text-align: center; }
-    .sim-log { display: flex; flex-direction: column; gap: 0.45rem; min-height: 190px; }
-    .sim-log-item {
-      display: flex; align-items: center; gap: 0.6rem;
-      padding: 0.5rem 0.9rem; border-radius: 0.7rem;
-      background: white; border: 1px solid #e9d5ff;
-      font-size: 0.83rem; color: #374151; font-weight: 600;
-      opacity: 0; animation: simSlideIn 0.3s ease forwards;
+    .sim-body {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; align-items: start; margin-bottom: 2.5rem;
     }
-    .sim-log-item.special { background: #fff8e7; border-color: #fde68a; color: #92400e; }
-    .sim-log-item.reset { background: #f9fafb; border-color: #e5e7eb; color: #6b7280; }
-    @keyframes simSlideIn { from { opacity:0; transform:translateX(-8px); } to { opacity:1; transform:translateX(0); } }
+    @media (max-width: 600px) { .sim-body { grid-template-columns: 1fr; } }
+    .sim-floor-label { font-size: 0.72rem; font-weight: 800; color: #9ca3af; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 0.6rem; }
+    .sim-apt {
+      display: grid; grid-template-areas: "salon sdb" "salon cuisine" "chambre sanitaires";
+      gap: 3px; background: #c4b5fd; border: 2px solid #c4b5fd; border-radius: 1rem; overflow: hidden;
+    }
+    .sim-piece {
+      background: #ede9fe; display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      gap: 0.3rem; padding: 1rem 0.5rem; transition: background 0.8s ease;
+      position: relative; overflow: hidden; min-height: 80px;
+    }
+    .sim-piece::before {
+      content: ''; position: absolute; inset: 0;
+      background: radial-gradient(circle at 50% 25%, rgba(251,191,36,0.45) 0%, transparent 70%);
+      opacity: 0; transition: opacity 0.8s ease; pointer-events: none;
+    }
+    .sim-salon { grid-area: salon; } .sim-sdb { grid-area: sdb; }
+    .sim-cuisine { grid-area: cuisine; } .sim-chambre { grid-area: chambre; }
+    .sim-sanitaires { grid-area: sanitaires; }
+    .sim-piece.on { background: #fff8e7; } .sim-piece.on::before { opacity: 1; }
+    .sim-piece.off { background: #d9d4f0; } .sim-piece.dim { background: #f3eeff; }
+    .sim-bulb { width: 1.3rem; height: 1.3rem; border-radius: 50%; background: #a89fd4; transition: background 0.6s ease, box-shadow 0.6s ease; position: relative; z-index: 1; }
+    .sim-piece.on .sim-bulb { background: #fbbf24; box-shadow: 0 0 10px rgba(251,191,36,0.9), 0 0 20px rgba(251,191,36,0.4); }
+    .sim-piece.off .sim-bulb { background: #9c94c8; opacity: 0.25; }
+    .sim-piece.dim .sim-bulb { background: #c084fc; box-shadow: 0 0 7px rgba(192,132,252,0.7); }
+    .sim-piece-name { font-size: 0.7rem; font-weight: 700; color: #7c3aed; opacity: 0.65; text-align: center; position: relative; z-index: 1; transition: color 0.4s; }
+    .sim-piece.on .sim-piece-name { color: #92400e; opacity: 0.9; }
+    .sim-piece.off .sim-piece-name { color: #6d6499; opacity: 0.6; }
+    .sim-piece.dim .sim-piece-name { color: #6b21a8; opacity: 0.75; }
+    .sim-moment-card {
+      background: white; border: 1.5px solid #e9d5ff; border-radius: 1.25rem;
+      padding: 1.5rem 1.25rem; min-height: 220px;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      text-align: center; gap: 0.5rem; transition: background 0.6s, border-color 0.6s;
+    }
+    .sim-moment-card.warm { background: #fff8e7; border-color: #fde68a; }
+    .sim-moment-card.night { background: #1a0a2e; border-color: #3730a3; }
+    .sim-moment-card.done { background: #f0fdf4; border-color: #86efac; }
+    .sim-mc-icon { font-size: 2.5rem; }
+    .sim-mc-time { font-size: 0.72rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: #D97706; }
+    .sim-moment-card.night .sim-mc-time { color: #818cf8; }
+    .sim-moment-card.done .sim-mc-time { color: #16a34a; }
+    .sim-mc-title { font-size: 1rem; font-weight: 900; color: var(--blue); }
+    .sim-moment-card.night .sim-mc-title { color: white; }
+    .sim-moment-card.done .sim-mc-title { color: #15803d; }
+    .sim-mc-desc { font-size: 0.82rem; color: #666; line-height: 1.6; }
+    .sim-moment-card.night .sim-mc-desc { color: rgba(255,255,255,0.7); }
+    /* Frise */
+    .sim-frise-wrap { margin-top: 0.5rem; }
+    .sim-frise-label { font-size: 0.72rem; font-weight: 800; color: #9ca3af; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 1.5rem; }
+    .sim-frise { position: relative; }
+    .sim-frise-track { position: absolute; top: 2.1rem; left: 0; right: 0; height: 3px; background: #e9d5ff; border-radius: 2px; }
+    .sim-frise-fill { position: absolute; left: 0; top: 0; bottom: 0; width: 0%; background: linear-gradient(90deg, var(--blue), var(--purple)); border-radius: 2px; transition: width 1.8s cubic-bezier(0.4,0,0.2,1); }
+    .sim-frise-cursor-el {
+      position: absolute; top: calc(2.1rem - 8px); left: 0%;
+      width: 19px; height: 19px; border-radius: 50%;
+      background: white; border: 3px solid var(--purple);
+      box-shadow: 0 0 0 4px rgba(123,47,190,0.15);
+      transform: translateX(-50%); z-index: 3;
+      transition: left 1.8s cubic-bezier(0.4,0,0.2,1), border-color 0.3s, box-shadow 0.3s;
+    }
+    .sim-frise-cursor-el.gold { border-color: #D97706; box-shadow: 0 0 0 5px rgba(217,119,6,0.25); }
+    .sim-frise-items { display: flex; justify-content: space-between; padding-top: 1.4rem; }
+    .sim-frise-item {
+      display: flex; flex-direction: column; align-items: center; flex: 1;
+      gap: 0.25rem; opacity: 0.3; transition: opacity 0.4s; position: relative; z-index: 1;
+    }
+    .sim-frise-item.passed, .sim-frise-item.current { opacity: 1; }
+    .sim-frise-item-dot {
+      width: 12px; height: 12px; border-radius: 50%; background: #c4b5fd; border: 2px solid #c4b5fd;
+      transition: background 0.3s, border-color 0.3s, box-shadow 0.3s; flex-shrink: 0;
+    }
+    .sim-frise-item.passed .sim-frise-item-dot { background: var(--purple); border-color: var(--purple); }
+    .sim-frise-item.current .sim-frise-item-dot { background: #fbbf24; border-color: #D97706; box-shadow: 0 0 0 4px rgba(217,119,6,0.2); }
+    .sim-frise-item-icon { font-size: 1.1rem; margin-top: 0.25rem; }
+    .sim-frise-item-time { font-size: 0.6rem; color: #9ca3af; font-weight: 600; text-align: center; line-height: 1.3; }
+    .sim-frise-item-name { font-size: 0.65rem; color: var(--blue); font-weight: 800; text-align: center; line-height: 1.3; opacity: 0.5; }
+    .sim-frise-item.passed .sim-frise-item-name, .sim-frise-item.current .sim-frise-item-name { opacity: 1; }
+    .sim-frise-item.current .sim-frise-item-name { color: #B45309; }
+    @media (max-width: 540px) { .sim-frise-item-time, .sim-frise-item-name { display: none; } .sim-frise-item-icon { font-size: 1.3rem; } }
 
     /* ── Photo salon ── */
     .photo-salon-section { background: #fff; padding: 0 1.5rem 4rem; }
@@ -651,54 +673,57 @@
   </div>
 </section>
 
-<!-- ── Demo screenshot ── -->
-<section class="demo-section">
-  <div class="section-inner demo-inner">
-    <div class="demo-text">
-      <p class="section-label">En vrai</p>
-      <h2>Le bouton Shabbat sur votre téléphone</h2>
-      <p class="section-desc">Une seule action, une seule fois. Votre maison fait le reste jusqu'à la fin de Shabbat.</p>
-      <ul class="demo-list">
-        <li>✓ Accessible depuis n'importe où dans la maison ou depuis l'extérieur</li>
-        <li>✓ Un bouton physique au mur possible aussi</li>
-        <li>✓ Interface en français, claire pour toute la famille</li>
-      </ul>
-    </div>
-    <div class="demo-phone">
-      <img src="mode-shabbat-app.webp" alt="Interface Mode Shabbat sur smartphone – DEERA" width="280" loading="lazy" />
-    </div>
-  </div>
-</section>
-
 <!-- ── Simulateur interactif ── -->
 <section class="sim-section">
   <div class="section-inner">
     <p class="section-label">Simulation</p>
-    <h2>Appuyez — votre maison réagit</h2>
-    <p class="section-desc">Cliquez sur le bouton et voyez ce que fait votre installation.</p>
-    <div class="sim-layout">
+    <h2>Appuyez — votre maison vit Shabbat</h2>
+    <p class="section-desc">Cliquez et regardez votre maison réagir à chaque moment du Shabbat.</p>
 
-      <div>
-        <div class="sim-floor-label">Vue de la maison</div>
-        <div class="sim-apt">
-          <div class="sim-piece sim-salon" id="sr-salon"><div class="sim-bulb"></div><span class="sim-piece-name">Salon</span></div>
-          <div class="sim-piece sim-sdb" id="sr-sdb"><div class="sim-bulb"></div><span class="sim-piece-name">Salle à manger</span></div>
-          <div class="sim-piece sim-cuisine" id="sr-cuisine"><div class="sim-bulb"></div><span class="sim-piece-name">Cuisine</span></div>
-          <div class="sim-piece sim-chambre" id="sr-chambre"><div class="sim-bulb"></div><span class="sim-piece-name">Chambre</span></div>
-          <div class="sim-piece sim-sanitaires" id="sr-sanitaires"><div class="sim-bulb"></div><span class="sim-piece-name">Sanitaires</span></div>
-        </div>
-      </div>
-
-      <div class="sim-controls">
+    <div class="sim-wrap">
+      <div class="sim-btn-wrap">
         <button class="sim-btn" id="simBtn" onclick="toggleSimShabbat()">
           <span class="sim-dot"></span>
           <span id="simBtnText">Activer Mode Shabbat</span>
           <span>🕯️</span>
         </button>
-        <p class="sim-hint">Cliquez à nouveau pour désactiver</p>
-        <div class="sim-log" id="simLog"></div>
       </div>
 
+      <div class="sim-body">
+        <div>
+          <div class="sim-floor-label">Vue de la maison</div>
+          <div class="sim-apt">
+            <div class="sim-piece sim-salon" id="sr-salon"><div class="sim-bulb"></div><span class="sim-piece-name">Salon</span></div>
+            <div class="sim-piece sim-sdb" id="sr-sdb"><div class="sim-bulb"></div><span class="sim-piece-name">Salle à manger</span></div>
+            <div class="sim-piece sim-cuisine" id="sr-cuisine"><div class="sim-bulb"></div><span class="sim-piece-name">Cuisine</span></div>
+            <div class="sim-piece sim-chambre" id="sr-chambre"><div class="sim-bulb"></div><span class="sim-piece-name">Chambre</span></div>
+            <div class="sim-piece sim-sanitaires" id="sr-sanitaires"><div class="sim-bulb"></div><span class="sim-piece-name">Sanitaires</span></div>
+          </div>
+        </div>
+
+        <div class="sim-moment-card" id="simMomentCard">
+          <div class="sim-mc-icon" id="simMcIcon">🏠</div>
+          <div class="sim-mc-time" id="simMcTime" style="color:#9ca3af">En attente</div>
+          <div class="sim-mc-title" id="simMcTitle" style="color:#9ca3af;font-weight:600">Activez le mode Shabbat</div>
+          <div class="sim-mc-desc" id="simMcDesc">Cliquez sur le bouton pour voir votre maison réagir en direct.</div>
+        </div>
+      </div>
+
+      <div class="sim-frise-wrap">
+        <div class="sim-frise-label">Déroulé de Shabbat</div>
+        <div class="sim-frise" id="simFrise">
+          <div class="sim-frise-track"><div class="sim-frise-fill" id="simFriseFill"></div></div>
+          <div class="sim-frise-cursor-el" id="simFriseCursor" style="left:8.33%"></div>
+          <div class="sim-frise-items">
+            <div class="sim-frise-item" data-idx="0"><div class="sim-frise-item-dot"></div><div class="sim-frise-item-icon">🕯️</div><div class="sim-frise-item-time">Vendredi</div><div class="sim-frise-item-name">Allumage</div></div>
+            <div class="sim-frise-item" data-idx="1"><div class="sim-frise-item-dot"></div><div class="sim-frise-item-icon">🌙</div><div class="sim-frise-item-time">Nuit</div><div class="sim-frise-item-name">Extinction</div></div>
+            <div class="sim-frise-item" data-idx="2"><div class="sim-frise-item-dot"></div><div class="sim-frise-item-icon">☀️</div><div class="sim-frise-item-time">Samedi matin</div><div class="sim-frise-item-name">Réveil</div></div>
+            <div class="sim-frise-item" data-idx="3"><div class="sim-frise-item-dot"></div><div class="sim-frise-item-icon">🍲</div><div class="sim-frise-item-time">Midi</div><div class="sim-frise-item-name">Repas</div></div>
+            <div class="sim-frise-item" data-idx="4"><div class="sim-frise-item-dot"></div><div class="sim-frise-item-icon">🌅</div><div class="sim-frise-item-time">Après-midi</div><div class="sim-frise-item-name">Sieste</div></div>
+            <div class="sim-frise-item" data-idx="5"><div class="sim-frise-item-dot"></div><div class="sim-frise-item-icon">✨</div><div class="sim-frise-item-time">Samedi soir</div><div class="sim-frise-item-name">Havdalah</div></div>
+          </div>
+        </div>
+      </div>
     </div>
   </div>
 </section>
@@ -1147,37 +1172,99 @@
 (function() {
   var active = false;
   var timers = [];
-  var ACTIONS = [
-    { icon:'💡', text:'Salon, salle à manger, cuisine — allumés', delay:350, rooms:[['salon','on'],['sdb','on'],['cuisine','on']] },
-    { icon:'🛏️', text:'Chambre — éteinte', delay:850, rooms:[['chambre','off']] },
-    { icon:'🚿', text:'Sanitaires — lumière douce allumée', delay:1250, rooms:[['sanitaires','dim']] },
-    { icon:'🔇', text:'Assistants vocaux & caméras — coupés', delay:1700, rooms:[] },
-    { icon:'🌡️', text:'Chauffage — réglé à 20°C', delay:2100, rooms:[] },
-    { icon:'✨', text:'Mode Shabbat actif — Shabbat Shalom !', delay:2600, rooms:[], special:true },
+  var N = 6;
+  var STEPS = [
+    { icon:'🕯️', time:'Vendredi soir', title:'Mode Shabbat activé',
+      desc:'Salon, salle à manger et cuisine allumés. Chambres éteintes. Assistants coupés.',
+      theme:'warm', rooms:{salon:'on',sdb:'on',cuisine:'on',chambre:'off',sanitaires:'dim'}, delay:600 },
+    { icon:'🌙', time:'Après le dîner', title:'Extinction progressive',
+      desc:'Les pièces s\'éteignent à 15 min d\'intervalle — salle à manger, salon, cuisine.',
+      theme:'night', rooms:{salon:'off',sdb:'off',cuisine:'off',chambre:'off',sanitaires:'dim'}, delay:2600 },
+    { icon:'☀️', time:'Samedi matin', title:'Réveil en douceur',
+      desc:'Les volets s\'ouvrent pour la Téfila. La plata chauffe pour le déjeuner.',
+      theme:'warm', rooms:{salon:'on',sdb:'on',cuisine:'on',chambre:'off',sanitaires:'dim'}, delay:4600 },
+    { icon:'🍲', time:'Midi', title:'Repas du midi',
+      desc:'Salon, salle à manger et cuisine allumés pour le déjeuner.',
+      theme:'warm', rooms:{salon:'on',sdb:'on',cuisine:'on',chambre:'off',sanitaires:'dim'}, delay:6600 },
+    { icon:'🌅', time:'Après-midi', title:'Sieste & Minha',
+      desc:'Volets des chambres fermés pour la sieste, rouverts pour Minha.',
+      theme:'warm', rooms:{salon:'off',sdb:'off',cuisine:'off',chambre:'dim',sanitaires:'dim'}, delay:8600 },
+    { icon:'✨', time:'Havdalah', title:'Retour au normal',
+      desc:'Mode Shabbat terminé. Lumières normales, interrupteurs réactivés.',
+      theme:'done', rooms:{salon:null,sdb:null,cuisine:null,chambre:null,sanitaires:null}, delay:10600 }
   ];
+
+  function getPercent(idx) { return (1/(2*N) + idx/N) * 100; }
+
   function setRoom(id,state){var el=document.getElementById('sr-'+id);if(!el)return;el.classList.remove('on','off','dim');if(state)el.classList.add(state);}
-  function addLog(icon,text,cls){var log=document.getElementById('simLog');var d=document.createElement('div');d.className='sim-log-item'+(cls?' '+cls:'');d.innerHTML='<span>'+icon+'</span><span>'+text+'</span>';log.appendChild(d);}
-  window.toggleSimShabbat=function(){
-    active=!active;
-    timers.forEach(clearTimeout);timers=[];
-    var btn=document.getElementById('simBtn');
-    var txt=document.getElementById('simBtnText');
-    document.getElementById('simLog').innerHTML='';
-    if(active){
+
+  function updateFrise(idx) {
+    var pct = getPercent(idx);
+    var fill = document.getElementById('simFriseFill');
+    var cursor = document.getElementById('simFriseCursor');
+    if(fill) fill.style.width = pct + '%';
+    if(cursor) {
+      cursor.style.left = pct + '%';
+      cursor.classList.add('gold');
+      clearTimeout(cursor._t);
+      cursor._t = setTimeout(function(){ cursor.classList.remove('gold'); }, 700);
+    }
+    document.querySelectorAll('.sim-frise-item').forEach(function(item, i) {
+      item.classList.remove('current','passed');
+      if(i < idx) item.classList.add('passed');
+      if(i === idx) item.classList.add('current');
+    });
+  }
+
+  function updateCard(step) {
+    var card = document.getElementById('simMomentCard');
+    card.classList.remove('warm','night','done');
+    if(step.theme) card.classList.add(step.theme);
+    document.getElementById('simMcIcon').textContent = step.icon;
+    var t = document.getElementById('simMcTime');
+    t.textContent = step.time; t.style.color = '';
+    var ti = document.getElementById('simMcTitle');
+    ti.textContent = step.title; ti.style.color = ''; ti.style.fontWeight = '';
+    document.getElementById('simMcDesc').textContent = step.desc;
+  }
+
+  function resetAll() {
+    var card = document.getElementById('simMomentCard');
+    card.classList.remove('warm','night','done');
+    document.getElementById('simMcIcon').textContent = '🏠';
+    var t = document.getElementById('simMcTime');
+    t.textContent = 'En attente'; t.style.color = '#9ca3af';
+    var ti = document.getElementById('simMcTitle');
+    ti.textContent = 'Activez le mode Shabbat'; ti.style.color = '#9ca3af'; ti.style.fontWeight = '600';
+    document.getElementById('simMcDesc').textContent = 'Cliquez sur le bouton pour voir votre maison réagir en direct.';
+    var fill = document.getElementById('simFriseFill');
+    var cursor = document.getElementById('simFriseCursor');
+    if(fill) fill.style.width = '0%';
+    if(cursor) { cursor.style.left = '8.33%'; cursor.classList.remove('gold'); }
+    document.querySelectorAll('.sim-frise-item').forEach(function(item){ item.classList.remove('current','passed'); });
+    ['salon','sdb','cuisine','chambre','sanitaires'].forEach(function(r){ setRoom(r,null); });
+  }
+
+  window.toggleSimShabbat = function() {
+    active = !active;
+    timers.forEach(clearTimeout); timers = [];
+    var btn = document.getElementById('simBtn');
+    var txt = document.getElementById('simBtnText');
+    if(active) {
       btn.classList.add('active');
-      txt.textContent='Mode Shabbat — Actif';
-      ACTIONS.forEach(function(a){
-        var t=setTimeout(function(){
-          a.rooms.forEach(function(r){setRoom(r[0],r[1]);});
-          addLog(a.icon,a.text,a.special?'special':'');
-        },a.delay);
+      txt.textContent = 'Mode Shabbat — Actif';
+      STEPS.forEach(function(step, idx) {
+        var t = setTimeout(function() {
+          Object.keys(step.rooms).forEach(function(r){ setRoom(r, step.rooms[r]); });
+          updateFrise(idx);
+          updateCard(step);
+        }, step.delay);
         timers.push(t);
       });
     } else {
       btn.classList.remove('active');
-      txt.textContent='Activer Mode Shabbat';
-      ['salon','sdb','cuisine','chambre','sanitaires'].forEach(function(r){setRoom(r,null);});
-      addLog('↩️','Mode Shabbat désactivé — retour au normal','reset');
+      txt.textContent = 'Activer Mode Shabbat';
+      resetAll();
     }
   };
 })();
