@@ -445,7 +445,13 @@
     .sim-body {
       display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; align-items: start; margin-bottom: 2.5rem;
     }
-    @media (max-width: 600px) { .sim-body { grid-template-columns: 1fr; } }
+    @media (max-width: 600px) {
+      .sim-body { grid-template-columns: 1fr; }
+      .sim-wrap { display: flex; flex-direction: column; }
+      .sim-btn-wrap { order: 1; }
+      .sim-frise-wrap { order: 2; }
+      .sim-body { order: 3; }
+    }
     .sim-floor-label { font-size: 0.72rem; font-weight: 800; color: #9ca3af; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 0.6rem; }
     .sim-apt {
       display: grid; grid-template-areas: "salon sdb" "salon cuisine" "chambre sanitaires";
