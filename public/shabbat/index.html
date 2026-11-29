@@ -365,6 +365,31 @@
       html { scroll-behavior: auto; }
     }
 
+    /* ── Timeline ── */
+    .timeline-section { background: linear-gradient(160deg, #1a0a2e 0%, #2A1F8F 100%); padding: 4rem 1.5rem; }
+    .timeline-section h2 { color: #fff; }
+    .timeline-section .section-label { color: #fde68a; }
+    .timeline-section .section-desc { color: rgba(255,255,255,0.7); margin-bottom: 2.5rem; }
+    .timeline { position: relative; max-width: 740px; margin: 0 auto; }
+    .timeline::before { content:''; position: absolute; left: 2rem; top: 0; bottom: 0; width: 2px; background: rgba(253,230,138,0.25); }
+    .tl-step { display: flex; gap: 1.25rem; align-items: flex-start; padding: 0 0 2rem 0; position: relative; }
+    .tl-last { padding-bottom: 0; }
+    .tl-icon { width: 4rem; height: 4rem; border-radius: 50%; background: rgba(253,230,138,0.12); border: 2px solid rgba(253,230,138,0.3); display: flex; align-items: center; justify-content: center; font-size: 1.5rem; flex-shrink: 0; position: relative; z-index: 1; }
+    .tl-time { font-size: 0.75rem; font-weight: 700; color: #fde68a; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 0.2rem; }
+    .tl-title { font-size: 1rem; font-weight: 800; color: #fff; margin-bottom: 0.3rem; }
+    .tl-desc { font-size: 0.9rem; color: rgba(255,255,255,0.65); line-height: 1.6; }
+
+    /* ── Schéma appareils ── */
+    .schema-section { background: #fff; padding: 4rem 1.5rem; }
+    .schema-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; margin-top: 2rem; }
+    @media (max-width: 700px) { .schema-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 420px) { .schema-grid { grid-template-columns: 1fr; } }
+    .schema-card { background: #f7f5ff; border: 1.5px solid #ede9fe; border-radius: 1.25rem; padding: 1.5rem 1.25rem; display: flex; flex-direction: column; gap: 0.5rem; }
+    .schema-card-highlight { background: linear-gradient(135deg, #7B2FBE15, #2A1F8F15); border-color: #7B2FBE55; }
+    .schema-icon { font-size: 2rem; }
+    .schema-title { font-weight: 800; font-size: 0.95rem; color: #2A1F8F; }
+    .schema-desc { font-size: 0.85rem; color: #666; line-height: 1.55; }
+
     /* ── Demo screenshot ── */
     .demo-section { background: #fff; padding: 4rem 1.5rem; }
     .demo-inner { display: flex; align-items: center; gap: 3rem; flex-wrap: wrap; }
@@ -446,6 +471,80 @@
       <div class="principe-highlight">
         🕯️ Deux plannings : un pour l'heure d'été, un pour l'heure d'hiver.
       </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Timeline ── -->
+<section class="timeline-section">
+  <div class="section-inner">
+    <p class="section-label">Déroulé d'un Shabbat</p>
+    <h2>Ce que fait votre maison, heure par heure</h2>
+    <div class="timeline">
+
+      <div class="tl-step">
+        <div class="tl-icon">🕯️</div>
+        <div class="tl-content">
+          <div class="tl-time">Vendredi — avant l'allumage</div>
+          <div class="tl-title">Mode Shabbat activé</div>
+          <div class="tl-desc">Une pression sur le bouton. La maison prend le relai pour tout le Shabbat.</div>
+        </div>
+      </div>
+
+      <div class="tl-step">
+        <div class="tl-icon">🌆</div>
+        <div class="tl-content">
+          <div class="tl-time">Coucher du soleil</div>
+          <div class="tl-title">Éclairage Shabbat</div>
+          <div class="tl-desc">Lumières du salon et de la salle à manger allumées à l'intensité prévue. Assistants vocaux coupés.</div>
+        </div>
+      </div>
+
+      <div class="tl-step">
+        <div class="tl-icon">🌙</div>
+        <div class="tl-content">
+          <div class="tl-time">Après le dîner</div>
+          <div class="tl-title">Extinction progressive</div>
+          <div class="tl-desc">Les pièces s'éteignent doucement, dans l'ordre — salle à manger, cuisine, couloir, chambres.</div>
+        </div>
+      </div>
+
+      <div class="tl-step">
+        <div class="tl-icon">☀️</div>
+        <div class="tl-content">
+          <div class="tl-time">Samedi matin</div>
+          <div class="tl-title">Réveil en douceur</div>
+          <div class="tl-desc">Les volets s'ouvrent. Les lumières du couloir s'allument. La plata est en chauffe pour le déjeuner.</div>
+        </div>
+      </div>
+
+      <div class="tl-step">
+        <div class="tl-icon">🍲</div>
+        <div class="tl-content">
+          <div class="tl-time">Midi</div>
+          <div class="tl-title">Repas du midi</div>
+          <div class="tl-desc">Éclairage table allumé. Plata à température. Volets mi-ouverts selon la saison.</div>
+        </div>
+      </div>
+
+      <div class="tl-step">
+        <div class="tl-icon">🌅</div>
+        <div class="tl-content">
+          <div class="tl-time">Fin d'après-midi</div>
+          <div class="tl-title">Préparation de nuit</div>
+          <div class="tl-desc">Volets descendent progressivement. Lumières d'ambiance pour la troisième séouda.</div>
+        </div>
+      </div>
+
+      <div class="tl-step tl-last">
+        <div class="tl-icon">✨</div>
+        <div class="tl-content">
+          <div class="tl-time">Havdalah</div>
+          <div class="tl-title">Retour au normal</div>
+          <div class="tl-desc">Vous désactivez le mode manuellement. Tout reprend son fonctionnement habituel.</div>
+        </div>
+      </div>
+
     </div>
   </div>
 </section>
@@ -579,6 +678,54 @@
           <h3>Pilotage en semaine</h3>
           <p>En dehors de Shabbat, vous contrôlez tout depuis votre téléphone. Allumez le salon avant de rentrer, baissez les volets d'un seul geste.</p>
         </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ── Schéma appareils ── -->
+<section class="schema-section">
+  <div class="section-inner">
+    <p class="section-label">Ce qu'on installe</p>
+    <h2>Les appareils contrôlés chez vous</h2>
+    <p class="section-desc">Chaque élément peut être inclus selon vos besoins — on adapte à votre logement.</p>
+    <div class="schema-grid">
+
+      <div class="schema-card">
+        <div class="schema-icon">💡</div>
+        <div class="schema-title">Interrupteurs connectés</div>
+        <div class="schema-desc">Remplacent vos interrupteurs existants. Fonctionnent normalement en semaine, protégés en mode Shabbat.</div>
+      </div>
+
+      <div class="schema-card">
+        <div class="schema-icon">🪟</div>
+        <div class="schema-title">Volets motorisés</div>
+        <div class="schema-desc">Ouverture et fermeture automatiques selon les horaires du Shabbat. Silencieux et discrets.</div>
+      </div>
+
+      <div class="schema-card">
+        <div class="schema-icon">🔌</div>
+        <div class="schema-title">Prises intelligentes</div>
+        <div class="schema-desc">Pour la plata, la bouilloire, et tout appareil à couper ou maintenir allumé sur un planning précis.</div>
+      </div>
+
+      <div class="schema-card">
+        <div class="schema-icon">🔇</div>
+        <div class="schema-title">Assistants vocaux</div>
+        <div class="schema-desc">Alexa, Google Home — alimentation coupée automatiquement. Aucun risque de déclenchement accidentel.</div>
+      </div>
+
+      <div class="schema-card">
+        <div class="schema-icon">📷</div>
+        <div class="schema-title">Caméras & sonnette</div>
+        <div class="schema-desc">Alimentation coupée pendant Shabbat si souhaité. Remise en route automatiquement à la fin du mode.</div>
+      </div>
+
+      <div class="schema-card schema-card-highlight">
+        <div class="schema-icon">📱</div>
+        <div class="schema-title">Bouton Shabbat</div>
+        <div class="schema-desc">Sur l'application ou bouton physique au mur. Une seule action active tout le système.</div>
       </div>
 
     </div>
