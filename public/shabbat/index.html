@@ -493,6 +493,16 @@
     .sim-moment-card.done .sim-mc-title { color: #15803d; }
     .sim-mc-desc { font-size: 0.82rem; color: #666; line-height: 1.6; }
     .sim-moment-card.night .sim-mc-desc { color: rgba(255,255,255,0.7); }
+    /* Lock & volet */
+    .sim-room-lock { position: absolute; top: 0.3rem; right: 0.3rem; font-size: 0.75rem; z-index: 2; opacity: 0; transition: opacity 0.4s; line-height: 1; }
+    .sim-piece.locked .sim-room-lock { opacity: 1; }
+    .sim-piece.locked.off { background: #ccc8e4 !important; }
+    .sim-volet { width: 100%; height: 10px; flex-shrink: 0; background: repeating-linear-gradient(to bottom, #9ca3af 0px, #9ca3af 2px, #d1d5db 2px, #d1d5db 4px); transition: background 0.8s ease, box-shadow 0.5s; }
+    .sim-volet.open { background: linear-gradient(to bottom, #7dd3fc, #e0f2fe); box-shadow: 0 4px 10px rgba(125,211,252,0.4); }
+    .sim-piece.volet-open { background: #f0f9ff !important; }
+    .sim-piece.volet-open::before { opacity: 0.3 !important; background: radial-gradient(ellipse at 50% 0%, rgba(125,211,252,0.5) 0%, transparent 70%) !important; }
+    .sim-dim-txt { display: none; font-size: 0.6rem; font-weight: 800; color: #7c3aed; opacity: 0.8; position: relative; z-index: 1; }
+    .sim-piece.dim .sim-dim-txt { display: block; }
     /* Frise */
     .sim-frise-wrap { margin-top: 0.5rem; }
     .sim-frise-label { font-size: 0.72rem; font-weight: 800; color: #9ca3af; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 1.5rem; }
@@ -696,8 +706,8 @@
             <div class="sim-piece sim-salon" id="sr-salon"><div class="sim-bulb"></div><span class="sim-piece-name">Salon</span></div>
             <div class="sim-piece sim-sdb" id="sr-sdb"><div class="sim-bulb"></div><span class="sim-piece-name">Salle à manger</span></div>
             <div class="sim-piece sim-cuisine" id="sr-cuisine"><div class="sim-bulb"></div><span class="sim-piece-name">Cuisine</span></div>
-            <div class="sim-piece sim-chambre" id="sr-chambre"><div class="sim-bulb"></div><span class="sim-piece-name">Chambre</span></div>
-            <div class="sim-piece sim-sanitaires" id="sr-sanitaires"><div class="sim-bulb"></div><span class="sim-piece-name">Sanitaires</span></div>
+            <div class="sim-piece sim-chambre on" id="sr-chambre"><div class="sim-volet" id="sim-volet-chambre"></div><div class="sim-bulb"></div><span class="sim-piece-name">Chambre</span><div class="sim-room-lock" id="sim-lock-chambre">🔒</div></div>
+            <div class="sim-piece sim-sanitaires" id="sr-sanitaires"><div class="sim-bulb"></div><span class="sim-piece-name">Sanitaires</span><span class="sim-dim-txt">🌙 tamisé</span><div class="sim-room-lock" id="sim-lock-sanitaires">🔒</div></div>
           </div>
         </div>
 
@@ -713,14 +723,15 @@
         <div class="sim-frise-label">Déroulé de Shabbat</div>
         <div class="sim-frise" id="simFrise">
           <div class="sim-frise-track"><div class="sim-frise-fill" id="simFriseFill"></div></div>
-          <div class="sim-frise-cursor-el" id="simFriseCursor" style="left:8.33%"></div>
+          <div class="sim-frise-cursor-el" id="simFriseCursor" style="left:7.14%"></div>
           <div class="sim-frise-items">
             <div class="sim-frise-item" data-idx="0"><div class="sim-frise-item-dot"></div><div class="sim-frise-item-icon">🕯️</div><div class="sim-frise-item-time">Vendredi</div><div class="sim-frise-item-name">Allumage</div></div>
-            <div class="sim-frise-item" data-idx="1"><div class="sim-frise-item-dot"></div><div class="sim-frise-item-icon">🌙</div><div class="sim-frise-item-time">Nuit</div><div class="sim-frise-item-name">Extinction</div></div>
-            <div class="sim-frise-item" data-idx="2"><div class="sim-frise-item-dot"></div><div class="sim-frise-item-icon">☀️</div><div class="sim-frise-item-time">Samedi matin</div><div class="sim-frise-item-name">Réveil</div></div>
-            <div class="sim-frise-item" data-idx="3"><div class="sim-frise-item-dot"></div><div class="sim-frise-item-icon">🍲</div><div class="sim-frise-item-time">Midi</div><div class="sim-frise-item-name">Repas</div></div>
-            <div class="sim-frise-item" data-idx="4"><div class="sim-frise-item-dot"></div><div class="sim-frise-item-icon">🌅</div><div class="sim-frise-item-time">Après-midi</div><div class="sim-frise-item-name">Sieste</div></div>
-            <div class="sim-frise-item" data-idx="5"><div class="sim-frise-item-dot"></div><div class="sim-frise-item-icon">✨</div><div class="sim-frise-item-time">Samedi soir</div><div class="sim-frise-item-name">Havdalah</div></div>
+            <div class="sim-frise-item" data-idx="1"><div class="sim-frise-item-dot"></div><div class="sim-frise-item-icon">🍽️</div><div class="sim-frise-item-time">Vendredi</div><div class="sim-frise-item-name">Dîner</div></div>
+            <div class="sim-frise-item" data-idx="2"><div class="sim-frise-item-dot"></div><div class="sim-frise-item-icon">🌙</div><div class="sim-frise-item-time">Nuit</div><div class="sim-frise-item-name">Extinction</div></div>
+            <div class="sim-frise-item" data-idx="3"><div class="sim-frise-item-dot"></div><div class="sim-frise-item-icon">☀️</div><div class="sim-frise-item-time">Matin</div><div class="sim-frise-item-name">Réveil</div></div>
+            <div class="sim-frise-item" data-idx="4"><div class="sim-frise-item-dot"></div><div class="sim-frise-item-icon">🍲</div><div class="sim-frise-item-time">Midi</div><div class="sim-frise-item-name">Repas</div></div>
+            <div class="sim-frise-item" data-idx="5"><div class="sim-frise-item-dot"></div><div class="sim-frise-item-icon">🌅</div><div class="sim-frise-item-time">Après-midi</div><div class="sim-frise-item-name">Sieste</div></div>
+            <div class="sim-frise-item" data-idx="6"><div class="sim-frise-item-dot"></div><div class="sim-frise-item-icon">✨</div><div class="sim-frise-item-time">Samedi soir</div><div class="sim-frise-item-name">Havdalah</div></div>
           </div>
         </div>
       </div>
@@ -1172,31 +1183,95 @@
 (function() {
   var active = false;
   var timers = [];
-  var N = 6;
+  var N = 7;
+
   var STEPS = [
-    { icon:'🕯️', time:'Vendredi soir', title:'Mode Shabbat activé',
-      desc:'Salon, salle à manger et cuisine allumés. Chambres éteintes. Assistants coupés.',
-      theme:'warm', rooms:{salon:'on',sdb:'on',cuisine:'on',chambre:'off',sanitaires:'dim'}, delay:600 },
-    { icon:'🌙', time:'Après le dîner', title:'Extinction progressive',
-      desc:'Les pièces s\'éteignent à 15 min d\'intervalle — salle à manger, salon, cuisine.',
-      theme:'night', rooms:{salon:'off',sdb:'off',cuisine:'off',chambre:'off',sanitaires:'dim'}, delay:2600 },
-    { icon:'☀️', time:'Samedi matin', title:'Réveil en douceur',
-      desc:'Les volets s\'ouvrent pour la Téfila. La plata chauffe pour le déjeuner.',
-      theme:'warm', rooms:{salon:'on',sdb:'on',cuisine:'on',chambre:'off',sanitaires:'dim'}, delay:4600 },
-    { icon:'🍲', time:'Midi', title:'Repas du midi',
-      desc:'Salon, salle à manger et cuisine allumés pour le déjeuner.',
-      theme:'warm', rooms:{salon:'on',sdb:'on',cuisine:'on',chambre:'off',sanitaires:'dim'}, delay:6600 },
-    { icon:'🌅', time:'Après-midi', title:'Sieste & Minha',
-      desc:'Volets des chambres fermés pour la sieste, rouverts pour Minha.',
-      theme:'warm', rooms:{salon:'off',sdb:'off',cuisine:'off',chambre:'dim',sanitaires:'dim'}, delay:8600 },
-    { icon:'✨', time:'Havdalah', title:'Retour au normal',
-      desc:'Mode Shabbat terminé. Lumières normales, interrupteurs réactivés.',
-      theme:'done', rooms:{salon:null,sdb:null,cuisine:null,chambre:null,sanitaires:null}, delay:10600 }
+    {
+      icon:'🕯️', time:'Vendredi soir', title:'Mode Shabbat activé',
+      desc:'Salon et cuisine s\'allument. Les chambres s\'éteignent et se verrouillent pour Shabbat.',
+      theme:'warm', delay:600,
+      run: function() {
+        setRoom('salon','on'); setRoom('sdb','on'); setRoom('cuisine','on');
+        setRoom('chambre','off'); setRoom('sanitaires','dim');
+        setLock('chambre',true); setLock('sanitaires',true);
+      }
+    },
+    {
+      icon:'🍽️', time:'Dîner du vendredi', title:'Repas de Shabbat',
+      desc:'La famille est réunie autour de la table. Lumières allumées pour toute la durée du repas.',
+      theme:'warm', delay:2200,
+      run: function() {}
+    },
+    {
+      icon:'🌙', time:'Après le dîner', title:'Extinction progressive',
+      desc:'Débarrassage terminé. Les lumières s\'éteignent à 15 min d\'intervalle — salle à manger, puis salon, puis cuisine.',
+      theme:'night', delay:3800,
+      run: function() {
+        setRoom('sdb','off');
+        var t1 = setTimeout(function(){ setRoom('salon','off'); }, 1200);
+        var t2 = setTimeout(function(){ setRoom('cuisine','off'); }, 2400);
+        timers.push(t1, t2);
+      }
+    },
+    {
+      icon:'☀️', time:'Samedi matin', title:'Réveil en douceur',
+      desc:'Les volets de la chambre s\'ouvrent pour la Téfila. Le salon reste éteint.',
+      theme:'warm', delay:7200,
+      run: function() {
+        setVolet('chambre','open');
+      }
+    },
+    {
+      icon:'🍲', time:'Avant le repas de midi', title:'Allumage pour le déjeuner',
+      desc:'Salon, salle à manger et cuisine s\'allument pour le repas.',
+      theme:'warm', delay:9000,
+      run: function() {
+        setRoom('salon','on'); setRoom('sdb','on'); setRoom('cuisine','on');
+      }
+    },
+    {
+      icon:'🌅', time:'Après-midi', title:'Sieste & Minha',
+      desc:'Volets fermés pour la sieste. Le salon reste éclairé pour lecture et jeux.',
+      theme:'warm', delay:10800,
+      run: function() {
+        setVolet('chambre','closed');
+      }
+    },
+    {
+      icon:'✨', time:'Havdalah', title:'Retour au normal',
+      desc:'Verrous retirés. La maison reprend son fonctionnement habituel.',
+      theme:'done', delay:12600,
+      run: function() {
+        setRoom('salon',null); setRoom('sdb',null); setRoom('cuisine',null);
+        setRoom('chambre','on'); setRoom('sanitaires',null);
+        setLock('chambre',false); setLock('sanitaires',false);
+        setVolet('chambre',null);
+      }
+    }
   ];
 
   function getPercent(idx) { return (1/(2*N) + idx/N) * 100; }
 
-  function setRoom(id,state){var el=document.getElementById('sr-'+id);if(!el)return;el.classList.remove('on','off','dim');if(state)el.classList.add(state);}
+  function setRoom(id,state){
+    var el=document.getElementById('sr-'+id);
+    if(!el)return;
+    el.classList.remove('on','off','dim');
+    if(state)el.classList.add(state);
+  }
+
+  function setLock(id,locked){
+    var lock=document.getElementById('sim-lock-'+id);
+    var piece=document.getElementById('sr-'+id);
+    if(lock)lock.style.opacity=locked?'1':'0';
+    if(piece){ if(locked)piece.classList.add('locked');else piece.classList.remove('locked'); }
+  }
+
+  function setVolet(id,state){
+    var el=document.getElementById('sim-volet-'+id);
+    var piece=document.getElementById('sr-'+id);
+    if(el){ el.classList.remove('open','closed'); if(state)el.classList.add(state); }
+    if(piece){ piece.classList.remove('volet-open','volet-closed'); if(state)piece.classList.add('volet-'+state); }
+  }
 
   function updateFrise(idx) {
     var pct = getPercent(idx);
@@ -1240,9 +1315,12 @@
     var fill = document.getElementById('simFriseFill');
     var cursor = document.getElementById('simFriseCursor');
     if(fill) fill.style.width = '0%';
-    if(cursor) { cursor.style.left = '8.33%'; cursor.classList.remove('gold'); }
+    if(cursor){ cursor.style.left = getPercent(0) + '%'; cursor.classList.remove('gold'); }
     document.querySelectorAll('.sim-frise-item').forEach(function(item){ item.classList.remove('current','passed'); });
-    ['salon','sdb','cuisine','chambre','sanitaires'].forEach(function(r){ setRoom(r,null); });
+    setRoom('salon',null); setRoom('sdb',null); setRoom('cuisine',null);
+    setRoom('chambre','on'); setRoom('sanitaires',null);
+    setLock('chambre',false); setLock('sanitaires',false);
+    setVolet('chambre',null);
   }
 
   window.toggleSimShabbat = function() {
@@ -1255,7 +1333,7 @@
       txt.textContent = 'Mode Shabbat — Actif';
       STEPS.forEach(function(step, idx) {
         var t = setTimeout(function() {
-          Object.keys(step.rooms).forEach(function(r){ setRoom(r, step.rooms[r]); });
+          step.run();
           updateFrise(idx);
           updateCard(step);
         }, step.delay);
